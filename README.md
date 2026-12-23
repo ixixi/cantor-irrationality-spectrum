@@ -1,5 +1,7 @@
 # Irrationality exponents on a Cantor set
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 Lean 4 results on signed floor series and a partial formalization of *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
 
 For a fixed finite real $\tau\ge2$, the goal is one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ should equal
