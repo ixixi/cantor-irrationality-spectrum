@@ -34,6 +34,13 @@ set_option pp.funBinderTypes true
 #check Random.badPrefix_congr
 #check Random.prefix_measure_le
 #check Random.SummableTests.of_counts
+#check Random.fairBits_on
+#check Random.fairBits_prefix
+#check Random.fairBits_count
+#check Random.badPrefix_probability
+#check Random.summableTests_iff
+#check Random.ae_window_hit
+#check Random.ae_increment_pos
 #check Random.ae_upper
 #check Random.exists_of_estimates
 #check B6.classify
@@ -42,6 +49,9 @@ set_option pp.funBinderTypes true
 #check Spectrum.single
 #check Spectrum.pair
 
+#print Random.coin
+#print Random.fairBits
+#print Random.increment
 #print Random.point
 #print Random.digit
 #print Random.SummableTests
@@ -90,6 +100,13 @@ set_option pp.funBinderTypes true
 #print axioms Random.badPrefix_congr
 #print axioms Random.prefix_measure_le
 #print axioms Random.SummableTests.of_counts
+#print axioms Random.fairBits_on
+#print axioms Random.fairBits_prefix
+#print axioms Random.fairBits_count
+#print axioms Random.badPrefix_probability
+#print axioms Random.summableTests_iff
+#print axioms Random.ae_window_hit
+#print axioms Random.ae_increment_pos
 #print axioms Random.ae_upper
 #print axioms Random.exists_of_estimates
 #print axioms B6.classify

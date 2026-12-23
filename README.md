@@ -31,11 +31,13 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 | [`Random.lower`](CantorSpectrum/Random.lean) | For any shared bit sequence, the prescribed lower bound follows from irrationality of the integer linear combination. |
 | [`Blocks.fiber_bound`](CantorSpectrum/Counting.lean) | For $u$ runs, coefficient bound $C\ge1$ and $Z$ zero-coefficient digits, at most $C^u2^Z$ strings yield a prescribed integer. |
 | [`determinant_count`](CantorSpectrum/Determinant.lean) | For $0\le b<D$ at most $2H$ pairs $(b,p)$ satisfy $0<\lvert qb-Dp\rvert\le H$. |
+| [`Random.ae_increment_pos`](CantorSpectrum/FairBits.lean) | For the fair product measure, almost surely every sufficiently late block has positive increment. |
+| [`Random.summableTests_iff`](CantorSpectrum/FairBits.lean) | The probability tests are equivalent to summability of the exact proportions of excluded finite strings. |
 | [`Random.exists_of_estimates`](CantorSpectrum/Metric.lean) | For any finite $\tau\ge2$, existence follows from two measure estimates for one common sample space. |
 | [`B6.classify`](CantorSpectrum/Series.lean) | At a rational base $A>1$, B6 transfers the ratio computation to the actual signed series. |
 | [`explicit_cantor`](CantorSpectrum/Explicit.lean) | For a nonintegral rational $A>1$, B2 and B6 give the full law at six for the image of the signed reciprocal-floor series. |
 
-**Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.SummableTests.of_counts` reduces summability to finite string counts. `Random.ae_upper` intersects full-measure events only over countable test data.
+**Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.fairBits` is the product measure of independent fair coins. For this measure, `Random.badPrefix_probability` gives the exact probability of each test, including when the cutoff splits a block. `Random.ae_upper` intersects full-measure events only over countable test data.
 
 **Floor series.** The positive denominators are $\lfloor A^{3^j}\rfloor$. B2 asserts algebraic independence for sign arrays whose recurrent rows have trivial rational annihilator. B6 asserts the exponent formula for finite-valued integral coefficients of infinite support. Both are explicit hypotheses from unpublished notes. No theorem here proves either input or identifies the two constructions at six.
 
@@ -51,7 +53,7 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 41 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 29,709 declarations including dependencies.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 48 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 36,915 declarations including dependencies.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
@@ -60,7 +62,7 @@ lake build SpectrumReview.Challenge CantorSpectrum.Certificate
 lake comparator
 ```
 
-The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate proof placeholder. Neither the main library nor the solution imports it. Comparator targets only the unconditional ratio theorem. The local check used separate exports of both modules, the Lean kernel and con-ron.
+The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate proof placeholder. Neither the main library nor the solution imports it. Comparator targets only the unconditional ratio theorem. Local checks included a sandboxed run from a fresh source archive and a separate replay of the solution export with con-ron.
 
 ## Provenance
 
