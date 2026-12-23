@@ -27,3 +27,8 @@ example (x : Path) : ¬Function.Injective ![x, x] := by
   exact (by decide : (0 : Fin 2) ≠ 1) (h rfl)
 
 example : (⟨3/2, by norm_num, by norm_num⟩ : Base).val = 3/2 := rfl
+
+example (e : Listing) (y : Path) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ)
+      (fun w : {w : Path // w ≠ y} => ((point 2 e w.val - point 2 e y : ℝ) : ℂ)) :=
+  floor_differences_independent (by norm_num : (1:ℚ) < 2) e y

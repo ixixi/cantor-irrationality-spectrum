@@ -13,7 +13,7 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[require]]
 name = "reciprocal-floor-series"
 git = "https://github.com/ixixi/reciprocal-floor-series"
-rev = "ac98bfb5903f04194b9f440af978ed00f8e5ad60"
+rev = "116ef21c8f075cf27ebd1a1631ef859798f33038"
 
 [[lean_lib]]
 name = "CantorSpectrum"

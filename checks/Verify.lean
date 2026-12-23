@@ -127,3 +127,17 @@ set_option pp.funBinderTypes true
 #print axioms explicit_exists
 #print axioms Spectrum.single
 #print axioms Spectrum.pair
+
+#print ReciprocalFloorSeries.Family.PrefixEstimate
+#print ReciprocalFloorSeries.Window.Separation
+#check floor_differences_finite
+#check floor_differences_independent
+#check B6_of_separation
+#check B2_of_prefix_estimate
+#check explicit_of_finite_estimates
+
+#print axioms floor_differences_finite
+#print axioms floor_differences_independent
+#print axioms B6_of_separation
+#print axioms B2_of_prefix_estimate
+#print axioms explicit_of_finite_estimates

@@ -25,7 +25,9 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 
 [`CantorSpectrum.floor_cantor_lower`](CantorSpectrum/FloorLower.lean) proves that for every rational $A>1$ the signed series with denominators $\lfloor A^{3^j}\rfloor$ gives a Cantor set. Every nontrivial rational linear combination of distinct points is irrational. Its exponent is at least the value of the law with $\tau=6$, so the zero-sum case is exact. In particular, differences of distinct points are Liouville, and sums of distinct pairs have exponent at least six.
 
-The arithmetic proof is in [reciprocal-floor-series at ac98bfb](https://github.com/ixixi/reciprocal-floor-series/tree/ac98bfb5903f04194b9f440af978ed00f8e5ad60). It needs only the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+[`CantorSpectrum.floor_differences_independent`](CantorSpectrum/FloorFamily.lean) proves a further unconditional result. Fix any point $y$ of this explicit set. The family $(x-y)_{x\ne y}$ is algebraically independent over $\overline{\mathbb Q}$. Away from powers of two the common sign cancels. On any finite tuple of the remaining paths, a flip that affects only one path occurs infinitely often for each coordinate. These are precisely the sparsity and spanning conditions needed for the differences.
+
+The arithmetic results are in [reciprocal-floor-series at 116ef21](https://github.com/ixixi/reciprocal-floor-series/tree/116ef21c8f075cf27ebd1a1631ef859798f33038). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
 
 ## Scope of the verification
 
@@ -39,12 +41,13 @@ The arithmetic proof is in [reciprocal-floor-series at ac98bfb](https://github.c
 | [`Random.summableTests_iff`](CantorSpectrum/FairBits.lean) | The probability tests are equivalent to summability of the exact proportions of excluded finite strings. |
 | [`Random.exists_of_estimates`](CantorSpectrum/Metric.lean) | For any finite $\tau\ge2$, existence follows from two measure estimates for one common sample space. |
 | [`floor_sum` and `floor_difference`](CantorSpectrum/FloorLower.lean) | The pairwise conclusions for the explicit series hold for any rational base greater than one. |
+| [`explicit_of_finite_estimates`](CantorSpectrum/FloorFamily.lean) | The finite block separation and prefix estimates in the arithmetic library suffice for the full law at six. |
 | [`B6.classify`](CantorSpectrum/Series.lean) | At a rational base $A>1$, B6 transfers the ratio computation to the actual signed series. |
 | [`explicit_cantor`](CantorSpectrum/Explicit.lean) | For a nonintegral rational $A>1$, B2 and B6 give the full law at six for the image of the signed reciprocal-floor series. |
 
 **Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.fairBits` is the product measure of independent fair coins. For this measure, `Random.badPrefix_probability` gives the exact probability of each test, including when the cutoff splits a block. `Random.ae_upper` intersects full-measure events only over countable test data.
 
-**Stronger conditional results.** The library also records a sufficient pair of hypotheses for the full law at six. B2 asserts algebraic independence for certain signed arrays. B6 asserts equality in the exponent bound for all finite-valued integral coefficient sequences of infinite support. Neither hypothesis is proved. Neither enters `floor_cantor_lower` or the random construction.
+**Stronger conditional results.** The library also records a sufficient pair of hypotheses for the full law at six. B2 asserts algebraic independence for certain signed arrays. B6 asserts equality in the exponent bound for all finite-valued integral coefficient sequences of infinite support. The reductions `B2_of_prefix_estimate` and `B6_of_separation` leave two finite estimates unproved. The lower bound and the independence of differences use neither estimate. Algebraic independence of the original points is still open in this formalization.
 
 ## Reproduction
 
@@ -58,7 +61,7 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 54 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 36,986 declarations including dependencies.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 59 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. The independent comparison below covers the ratio theorem.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
