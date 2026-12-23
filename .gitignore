@@ -1,0 +1,14 @@
+/.lake
+/build/
+/.cache/
+*.olean
+*.ilean
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.bbl
+*.blg
+*.out
+*.toc

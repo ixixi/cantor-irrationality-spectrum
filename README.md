@@ -1,0 +1,67 @@
+# Irrationality exponents on a Cantor set
+
+Lean 4 formalization of the growth-rate calculation and two reductions for *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
+
+For a fixed finite real $\tau\ge2$, the goal is one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ should equal
+
+- $\infty$ if $S=0$,
+- $\tau$ if $S\ne0$ and $2c_i=S$ for some $i$,
+- $2$ otherwise.
+
+Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. The preprint gives a probabilistic proof. **The general existence theorem is only partially formalized.**
+
+## Unconditional result
+
+[`CantorCertificate.prefix_spectrum`](CantorSpectrum/Certificate.lean) states the full ratio calculation without project-specific definitions. Enumerate all nonempty binary words starting at $t=1$. At stage $j=2^t$ change the sign of a path to $-1$ when the word is a prefix of that path. All other signs are positive. Retain a stage if the dot product of its sign row with $c$ is nonzero.
+
+For every tuple of distinct paths and nonzero $c$ the retained stages $j_1<j_2<\cdots$ are infinite, and
+
+$$
+\limsup_{\ell\to\infty}
+\frac{3^{j_{\ell+1}}}{\sum_{k=1}^{\ell}3^{j_k}}
+$$
+
+obeys the law above with $\tau=6$. The proof works for any bijective listing. Lean stores stage $j$ at index $j-1$.
+
+## Two constructions and their remaining inputs
+
+| Declaration in `CantorSpectrum` | What is proved |
+|---|---|
+| [`exponent_eq`](CantorSpectrum/Exponent.lean) | The supremum for infinitely many reduced fractions agrees with the supremum from `LiouvilleWith`. Rational scaling by a nonzero factor preserves it. |
+| [`Random.lower`](CantorSpectrum/Random.lean) | For any shared bit sequence, the prescribed lower bound follows from irrationality of the integer linear combination. |
+| [`Blocks.fiber_bound`](CantorSpectrum/Counting.lean) | For $u$ runs, coefficient bound $C\ge1$ and $Z$ zero-coefficient digits, at most $C^u2^Z$ strings yield a prescribed integer. |
+| [`determinant_count`](CantorSpectrum/Determinant.lean) | For $0\le b<D$ at most $2H$ pairs $(b,p)$ satisfy $0<\lvert qb-Dp\rvert\le H$. |
+| [`Random.exists_of_estimates`](CantorSpectrum/Metric.lean) | For any finite $\tau\ge2$, existence follows from two measure estimates for one common sample space. |
+| [`B6.classify`](CantorSpectrum/Series.lean) | At a rational base $A>1$, B6 transfers the ratio computation to the actual signed series. |
+| [`explicit_cantor`](CantorSpectrum/Explicit.lean) | For a nonintegral rational $A>1$, B2 and B6 give the full law at six for the image of the signed reciprocal-floor series. |
+
+**Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.SummableTests.of_counts` reduces summability to finite string counts. `Random.ae_upper` intersects full-measure events only over countable test data.
+
+**Floor series.** The positive denominators are $\lfloor A^{3^j}\rfloor$. B2 asserts algebraic independence for sign arrays whose recurrent rows have trivial rational annihilator. B6 asserts the exponent formula for finite-valued integral coefficients of infinite support. Both are explicit hypotheses from unpublished notes. No theorem here proves either input or identifies the two constructions at six.
+
+## Reproduction
+
+Use Git and elan. The toolchain selects Lean 4.35.0. The manifest pins [mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) and its dependencies.
+
+```bash
+lake resolve-deps
+lake exe cache get
+lake build
+lake env lean checks/Cases.lean
+lake env lean checks/Verify.lean
+```
+
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 41 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 29,709 declarations including dependencies.
+
+For the independent statement comparison on Linux with bubblewrap, run
+
+```bash
+lake build SpectrumReview.Challenge CantorSpectrum.Certificate
+lake comparator
+```
+
+The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate proof placeholder. Neither the main library nor the solution imports it. Comparator targets only the unconditional ratio theorem. The local check used separate exports of both modules, the Lean kernel and con-ron.
+
+## Provenance
+
+OpenAI Codex developed the Lean proofs and drafted the English text from supplied research notes. No independent peer review or priority claim is implied.

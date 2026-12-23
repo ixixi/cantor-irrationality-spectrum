@@ -1,0 +1,100 @@
+module
+
+import CantorSpectrum
+
+open CantorSpectrum
+open scoped ENNReal
+
+set_option pp.funBinderTypes true
+
+#check CantorCertificate.prefix_spectrum
+#check subsequence_trichotomy
+#check growth_eq_subsequence
+#check unbounded_den_iff
+#check exponent_eq
+#check exponent_rat_mul
+#check two_le_exponent
+#check prefixSeparation
+#check single_hits
+#check zero_blocks_iff
+#check pattern_count
+#check Blocks.fiber_bound
+#check determinant_count
+#check uniform_avoidance
+#check binary_gap
+#check zero_block_lower
+#check long_gap_exponent
+#check dyadic_upper
+#check Random.continuous_point
+#check Random.lower
+#check irrational_linear
+#check integer_to_rational
+#check Random.spectrum
+#check Random.avoid_of_prefixes
+#check Random.badPrefix_congr
+#check Random.prefix_measure_le
+#check Random.SummableTests.of_counts
+#check Random.ae_upper
+#check Random.exists_of_estimates
+#check B6.classify
+#check explicit_cantor
+#check explicit_exists
+#check Spectrum.single
+#check Spectrum.pair
+
+#print Random.point
+#print Random.digit
+#print Random.SummableTests
+#print Random.badPrefix
+#print Base
+#print B2
+#print B6
+#print Spectrum
+#print prediction
+#print exponent
+#print approximants
+#print point
+#print weight
+#print growth
+
+#print axioms CantorCertificate.prefix_spectrum
+#print axioms prefixSeparation
+#print axioms single_hits
+#print axioms zero_blocks_iff
+#print axioms coeff_frequent
+#print axioms growth_full
+#print axioms growth_isolated
+#print axioms growth_sparse
+#print axioms growth_eq_subsequence
+#print axioms subsequence_trichotomy
+#print axioms unbounded_den_iff
+#print axioms exponent_eq
+#print axioms exponent_rat_mul
+#print axioms two_le_exponent
+#print axioms pattern_count
+#print axioms Blocks.card_digits
+#print axioms Blocks.fiber_bound
+#print axioms determinant_count
+#print axioms uniform_avoidance
+#print axioms continuous_point
+#print axioms binary_gap
+#print axioms zero_block_lower
+#print axioms long_gap_exponent
+#print axioms dyadic_upper
+#print axioms Random.continuous_point
+#print axioms Random.lower
+#print axioms irrational_linear
+#print axioms integer_to_rational
+#print axioms Random.spectrum
+#print axioms Random.avoid_of_prefixes
+#print axioms Random.badPrefix_congr
+#print axioms Random.prefix_measure_le
+#print axioms Random.SummableTests.of_counts
+#print axioms Random.ae_upper
+#print axioms Random.exists_of_estimates
+#print axioms B6.classify
+#print axioms B2.independent
+#print axioms explicit_cantor
+#print axioms explicit_exists
+#print axioms Spectrum.single
+#print axioms Spectrum.pair
