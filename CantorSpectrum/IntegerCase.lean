@@ -3,10 +3,7 @@ module
 public import CantorSpectrum.FloorLower
 public import CantorSpectrum.Subsequence
 public import ReciprocalFloorSeries.IntegerExact
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Data.Finsupp.Encodable
+public import ReciprocalFloorSeries.IntegerIndependent
 import ReciprocalFloorSeries.Stability
 
 /-! The integer-base comparison in Section 6. The signs and the reduced-fraction
@@ -994,165 +991,79 @@ theorem gap_formula (hb : 1 < b) (e : Listing) (hx : Function.Injective x)
 
 end DoublePower
 
-namespace Selection
-open MvPolynomial
+open ReciprocalFloorSeries.Family
 
-/-- Coding a continuous endomorphism of the path space by its bit maps.
-The discrete topology on bit maps makes any finite list of outputs locally fixed. -/
-@[ext] private structure Bit where
-  val : Path → Bool
-  cont : Continuous val
+/-- The whole signed family for an arbitrary integer exponent ratio. -/
+def integerPath (b d : ℕ) (e : Listing) (w : Path) : ℝ :=
+  ∑' n : ℕ, (sign (Flip e n w) : ℝ) / (b:ℝ)^(d^(n+1) : ℕ)
 
-private instance : TopologicalSpace Bit := ⊥
-private instance : DiscreteTopology Bit := ⟨rfl⟩
-private instance : Nonempty Bit := ⟨⟨fun _ ↦ false, continuous_const⟩⟩
-
-private def act (g : ℕ → Bit) (x : Path) : Path := fun i ↦ (g i).val x
-
-private theorem act_cont : Continuous (fun z : (ℕ → Bit) × Path ↦ act z.1 z.2) := by
-  have h : Continuous (fun z : Bit × Path ↦ z.1.val z.2) :=
-    continuous_prod_of_discrete_left.mpr fun i ↦ i.cont
-  apply continuous_pi
-  intro i
-  have he : Continuous (fun z : (ℕ → Bit) × Path ↦ (z.1 i,z.2)) :=
-    ((continuous_apply i).comp continuous_fst).prodMk continuous_snd
-  exact h.comp he
-
-private def avoid (f : Path → ℝ) (n : ℕ) (p : MvPolynomial (Fin r) ℚ) : Set (ℕ → Bit) :=
-  {g | ∀ y : Fin r → Path, Function.Injective (fun i ↦ initial (y i) n) →
-    aeval (fun i ↦ f (act g (y i))) p ≠ 0}
-
-private theorem open_avoid {f : Path → ℝ} (hf : Continuous f) (n : ℕ) (p : MvPolynomial (Fin r) ℚ) :
-    IsOpen (avoid f n p) := by
-  let Z := (ℕ → Bit) × (Fin r → Path)
-  let T := {z : Z | Function.Injective (fun i ↦ initial (z.2 i) n)}
-  let F : Z → Fin r → ℝ := fun z i ↦ f (act z.1 (z.2 i))
-  have ht : IsClosed T := by
-    have h : Continuous (fun z : Z ↦ fun i ↦ initial (z.2 i) n) :=
-      continuous_pi fun i ↦ continuous_pi fun j ↦
-        (continuous_apply j.val).comp ((continuous_apply i).comp continuous_snd)
-    exact (isClosed_discrete {w : Fin r → Fin (n+1) → Bool | Function.Injective w}).preimage h
-  have he : Continuous F := continuous_pi fun i ↦ hf.comp
-    (act_cont.comp (continuous_fst.prodMk ((continuous_apply i).comp continuous_snd)))
-  have hp : Continuous (fun z : Z ↦ aeval (F z) p) := by
-    simp_rw [aeval_def, ← eval_map]
-    exact (continuous_eval _).comp he
-  have hh := isClosedMap_fst_of_compactSpace _ (ht.inter (isClosed_eq hp continuous_const
-    (g := fun _ ↦ (0:ℝ))))
-  rw [← isClosed_compl_iff]
-  convert hh using 1
-  ext g
-  simp [avoid,T,F,Set.mem_image]
-  rfl
-
-private theorem cylinders {f : Path → ℝ} (hi : Function.Injective f) (s : Finset ℕ) (a : s → Bool) :
-    (f '' {w : Path | ∀ i : s, w i = a i}).Infinite := by
-  let B := s.sup id + 1
-  let v (k j : ℕ) : Bool := if h : j ∈ s then a ⟨j,h⟩ else decide (j = B+k)
-  have he : Function.Injective v := by
-    intro k l h
-    have hn : B+k ∉ s := by
-      intro h'
-      have hx : B+k ≤ s.sup id := le_sup (f:=id) h'
-      unfold B at hx
-      omega
-    simpa [v,hn] using congrFun h (B+k)
-  apply (Set.infinite_image_iff hi.injOn).mpr
-  apply (Set.infinite_range_of_injective he).mono
-  rintro _ ⟨k,rfl⟩ i
-  simp [v,i.property]
-
-private theorem grid {ι : Type} [Fintype ι] (U : ι → Set ℝ) (hu : ∀ i, (U i).Infinite)
-    {p : MvPolynomial (Fin r) ℚ} (hp : p ≠ 0) :
-    ∃ y : ι → ℝ, (∀ i, y i ∈ U i) ∧ ∀ j : Fin r ↪ ι, aeval (y ∘ j) p ≠ 0 := by
+theorem integer_independent {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun w => (integerPath b d e w : ℂ)) := by
   classical
-  let q := MvPolynomial.map (algebraMap ℚ ℝ) p
-  have hq : q ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
-    (FaithfulSMul.algebraMap_injective ℚ ℝ))).mpr hp
-  let P := ∏ j : Fin r ↪ ι, rename j q
-  have hP : P ≠ 0 := prod_ne_zero_iff.mpr fun j _ ↦
-    (map_ne_zero_iff _ (rename_injective _ j.injective)).mpr hq
-  by_contra! hn
-  apply hP
-  apply MvPolynomial.funext_set U hu
-  intro y hy
-  obtain ⟨j,hj⟩ := hn y (fun i ↦ hy i (Set.mem_univ i))
-  rw [map_zero]
-  unfold P
-  rw [map_prod]
-  apply prod_eq_zero (mem_univ j)
-  rw [eval_rename, show q = _ from rfl, eval_map, ← aeval_def]
-  exact hj
+  apply algebraicIndependent_of_finite_type
+  intro s hs
+  let := hs.fintype
+  let f := Fintype.equivFin s
+  let x : Fin (Fintype.card s) → Path := fun i => (f.symm i).val
+  have hx : Function.Injective x := Subtype.val_injective.comp f.symm.injective
+  let a := fun n i => sign (row e x n i)
+  have hf : (Set.range a).Finite :=
+    (Set.finite_range (fun p : Fin (Fintype.card s) → Prop => fun i => sign (p i))).subset
+      (by rintro _ ⟨n,rfl⟩; exact ⟨row e x n,rfl⟩)
+  have ha : Detects a := by
+    intro c hc
+    refine (coeff_frequent e hx hc).mono fun n hn => ?_
+    have h : ∑ i, c i * a n i = coeff e x c n := by
+      unfold a coeff signed sign
+      apply sum_congr rfl
+      intro i _
+      split <;> simp
+    exact h.symm ▸ hn
+  have hi := (integer_independence_iff hb hd hf).mpr ha
+  change AlgebraicIndependent _ (fun i => (integerPath b d e (x i) : ℂ)) at hi
+  simpa only [Function.comp_def, x, Equiv.symm_apply_apply] using hi.comp f f.injective
 
-private theorem dense_avoid {f : Path → ℝ} (hi : Function.Injective f) (n : ℕ)
-    {p : MvPolynomial (Fin r) ℚ} (hp : p ≠ 0) : Dense (avoid f n p) := by
-  classical
-  apply dense_iff_inter_open.mpr
-  rintro U hU ⟨g,hg⟩
-  obtain ⟨s,V,hV,hsub⟩ := isOpen_pi_iff.mp hU g hg
-  let ι := (Fin (n+1) → Bool) × (s → Bool)
-  let colour : Path → ι := fun w ↦ (initial w n, fun i ↦ (g i).val w)
-  have hc : Continuous colour := (continuous_pi fun j ↦ continuous_apply j.val).prodMk
-    (continuous_pi fun i ↦ (g i).cont)
-  obtain ⟨y,hy,hny⟩ := grid (fun i : ι ↦ f '' {w : Path | ∀ j : s, w j = i.2 j})
-    (fun i ↦ cylinders hi s i.2) hp
-  choose w hw he using hy
-  let k : ℕ → Bit := fun i ↦ ⟨fun a ↦ w (colour a) i,
-    (continuous_of_discreteTopology (f:=fun t : ι ↦ w t i)).comp hc⟩
-  refine ⟨k,hsub ?_,?_⟩
-  · intro j hj
-    have h : k j = g j := Bit.ext (funext fun a ↦ hw (colour a) ⟨j,hj⟩)
-    rw [h]
-    exact (hV j hj).2
-  · intro z hz
-    let j : Fin r ↪ ι := ⟨colour ∘ z, fun _ _ h ↦ hz (congrArg Prod.fst h)⟩
-    have heq : (fun i ↦ f (act k (z i))) = y ∘ j := funext fun i ↦ he (j i)
-    rw [heq]
-    exact hny j
+theorem DoublePower.spectrum (hb : 1 < b) (e : Listing) :
+    Spectrum 4 (Set.range (DoublePower.point b e)) := by
+  have he : integerPath b 2 e = DoublePower.point b e := by
+    funext w
+    simp [integerPath, DoublePower.point, DoublePower.value, DoublePower.stage]
+  apply spectrum_of_paths (DoublePower.continuous_point hb e)
+  · rw [← he]
+    exact integer_independent hb (by decide) e
+  · exact fun _ hx _ hc => (DoublePower.linear hb e hx hc).2
 
-/-- A continuous injection into the reals has an algebraically independent
-Cantor subimage. Countably many open dense conditions suffice since each
-finite tuple of distinct paths is distinguished at some finite level. -/
-theorem independent {f : Path → ℝ} (hf : Continuous f) (hi : Function.Injective f) :
-    ∃ h : Path → Path, Continuous h ∧
-      AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun w ↦ (f (h w) : ℂ)) := by
-  have (s : ℕ) : Countable (MvPolynomial (Fin s) ℚ) := AddMonoidAlgebra.coeff_injective.countable
-  let T := Σ s : ℕ, ℕ × {p : MvPolynomial (Fin s) ℚ // p ≠ 0}
-  let E : T → Set (ℕ → Bit) := fun i ↦ avoid f i.2.1 i.2.2.val
-  obtain ⟨g,hg⟩ := (dense_iInter_of_isOpen (f:=E)
-    (fun i ↦ open_avoid hf i.2.1 i.2.2.val)
-    (fun i ↦ dense_avoid hi i.2.1 i.2.2.property)).nonempty
-  have hfin {s : ℕ} (y : Fin s → Path) (hy : Function.Injective y) :
-      AlgebraicIndependent ℚ (f ∘ act g ∘ y) := by
-    rw [algebraicIndependent_iff]
-    intro p he
-    by_contra hp
-    obtain ⟨n,hn⟩ := (prefixSeparation hy).exists
-    have hh : g ∈ avoid f n p := Set.mem_iInter.mp hg (⟨s,n,p,hp⟩ : T)
-    exact hh y hn he
-  have hall : AlgebraicIndependent ℚ (f ∘ act g) := by
-    apply algebraicIndependent_of_finite_type
-    intro s hs
-    let := hs.fintype
-    let e := Fintype.equivFin s
-    have hh := hfin (fun i ↦ (e.symm i).val) (Subtype.val_injective.comp e.symm.injective)
-    simpa only [Function.comp_def,Equiv.symm_apply_apply] using hh.comp e e.injective
-  refine ⟨act g, continuous_pi fun i ↦ (g i).cont, ?_⟩
-  exact (hall.map' (f := IsScalarTower.toAlgHom ℚ ℝ ℂ) (FaithfulSMul.algebraMap_injective ℝ ℂ)
-    ).extendScalars (algebraicClosure ℚ ℂ)
+theorem integer_cubic_independent (hb : 1 < b) (e : Listing) :
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun w => (point b e w : ℂ)) := by
+  have he : integerPath b 3 e = point b e := by
+    funext w
+    change integerSums b 3 (fun n (_ : Fin 1) => sign (Flip e n w)) 0 = _
+    rw [integerSums_eq_sums]
+    exact (as_integer_series b _).symm
+  rw [← he]
+  exact integer_independent hb (by decide) e
 
-end Selection
-
-/-- The independent Cantor subset at τ = 4 is contained in the prescribed
-integer-base image, for every listing and every integer base ≥ 2. -/
-theorem DoublePower.spectrum_subset (hb : 1 < b) (e : Listing) :
-    ∃ K ⊆ Set.range (DoublePower.point b e), Spectrum 4 K := by
-  obtain ⟨h,hc,hi⟩ := Selection.independent (DoublePower.continuous_point hb e)
-    (DoublePower.injective_point hb e)
-  have hinj : Function.Injective h := fun _ _ he ↦ hi.injective (by rw [he])
-  refine ⟨Set.range (DoublePower.point b e ∘ h), Set.range_comp_subset_range _ _,
-    spectrum_of_paths ((DoublePower.continuous_point hb e).comp hc) hi ?_⟩
-  intro s y hy c hc
-  exact (DoublePower.linear hb e (hinj.comp hy) hc).2
+theorem integer_image {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing) :
+    let K := Set.range (integerPath b d e)
+    Nonempty (Path ≃ₜ K) ∧
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun x : K => ((x : ℝ) : ℂ)) := by
+  have hi := integer_independent hb hd e
+  have hinj : Function.Injective (integerPath b d e) := fun _ _ he =>
+    hi.injective (congrArg Complex.ofReal he)
+  have hf : Continuous (integerPath b d e) := by
+    apply continuous_tsum (fun n => (continuous_flip e n).div_const ((b:ℝ)^(d^(n+1) : ℕ)))
+      (DoublePower.one_sum hb)
+    intro n w
+    have h : (1:ℝ) ≤ (b:ℝ) := by exact_mod_cast hb.le
+    have hp : (2:ℕ)^(n+1) ≤ d^(n+1) := Nat.pow_le_pow_left hd _
+    have hl : 1 / (b:ℝ)^(d^(n+1) : ℕ) ≤ 1 / (b:ℝ)^(2^(n+1) : ℕ) :=
+      one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ h hp)
+    unfold sign
+    split <;> simpa [DoublePower.stage] using hl
+  let f := Equiv.ofInjective (integerPath b d e) hinj
+  have hval : ∀ y : Set.range (integerPath b d e), integerPath b d e (f.symm y) = y.val :=
+    fun y => congrArg Subtype.val (f.apply_symm_apply y)
+  refine ⟨⟨(hf.isClosedEmbedding hinj).isEmbedding.toHomeomorph⟩,?_⟩
+  simpa only [Function.comp_def,hval] using hi.comp f.symm f.symm.injective
 
 end CantorSpectrum

@@ -1,6 +1,13 @@
 {
   "challenge_module": "SpectrumReview.Challenge",
-  "solution_module": "CantorSpectrum.Certificate",
-  "theorem_names": ["CantorCertificate.prefix_spectrum"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "solution_module": "SpectrumReview.Solution",
+  "theorem_names": [
+    "CantorCertificate.spectrum_exists",
+    "CantorCertificate.prefix_spectrum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

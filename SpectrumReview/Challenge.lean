@@ -6,20 +6,31 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Data.Fintype.BigOperators
 
-/-!
-# A spectrum of growth rates for signed series
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
-Statement for Comparator. The solution is in CantorSpectrum.Certificate
-and is built independently. The theorem concerns the ratios of weights
-at the retained stages. It makes no assumption on irrationality exponents.
--/
-
+/- Comparator statements. No proof imports this module. -/
 public section
 
 open Filter Finset Classical
 open scoped ENNReal
 
 namespace CantorCertificate
+
+/-- Theorem 1.1. All quantities in the conclusion are expressed in mathlib. -/
+theorem spectrum_exists {τ : ℝ} (hτ : 2 ≤ τ) :
+    ∃ K : Set ℝ, Nonempty ((ℕ → Bool) ≃ₜ K) ∧
+      AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun x : K => ((x : ℝ) : ℂ)) ∧
+      ∀ {r : ℕ} (x : Fin r → K), Function.Injective x →
+        ∀ c : Fin r → ℚ, c ≠ 0 →
+          let z := ∑ i, (c i : ℝ) * (x i : ℝ)
+          (⨆ p : ℝ, ⨆ _ : {q : ℚ | 0 < |z - q| ∧ |z - q| < (q.den : ℝ) ^ (-p)}.Infinite,
+            ENNReal.ofReal p) =
+          if (∑ i, c i) = 0 then ∞ else
+            if ∃ i, 2 * c i = ∑ j, c j then ENNReal.ofReal τ else 2 :=
+  by sorry
 
 /-- Write each positive index as n + 1. A sign is negative precisely at a power
 of two with a matching prefix. For any finite tuple of distinct paths and any

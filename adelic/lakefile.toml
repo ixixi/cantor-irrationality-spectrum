@@ -8,7 +8,7 @@ autoImplicit = false
 [[require]]
 name = "reciprocal-floor-adelic"
 git = "https://github.com/ixixi/reciprocal-floor-series"
-rev = "f570cc49b9bfe5899de10a909936a791339f9379"
+rev = "e92639a18301e5cc5f37c4877d3170fa5c32f284"
 subDir = "adelic"
 
 [[lean_lib]]

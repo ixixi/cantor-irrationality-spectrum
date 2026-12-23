@@ -199,3 +199,10 @@ set_option pp.funBinderTypes true
 #print axioms dimension_liouville
 #check dimension_zero_of_differences
 #print axioms dimension_zero_of_differences
+
+#check Random.universalBits
+#check Random.computable_universal
+#print axioms Random.computable_universal
+#print axioms Random.Greedy.avoids_blanks
+#print axioms Random.Greedy.avoids_cuts
+#print axioms Random.Greedy.avoids_roots

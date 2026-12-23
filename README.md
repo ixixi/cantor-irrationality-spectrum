@@ -23,6 +23,10 @@ CantorSpectrum.spectrum_exists {τ : ℝ} (hτ : 2 ≤ τ) :
 
 The stronger [`Random.ae_universal`](CantorSpectrum/Universal.lean) allows the parameters to be chosen **after** sampling the bits. With probability one, the same bit sequence works for every real $\tau\ge2$, every integer $n_1>\tau+2$ and every bijective listing of nonempty binary words. The resulting Cantor set can depend on these choices. For each such set the law holds for all arities, tuples and coefficients simultaneously. Use the [elementary build](#elementary-build-from-the-repository-root) to check these proofs.
 
+## A computable choice of the common bits
+
+[Computable](CantorSpectrum/Computable.lean) defines a single sequence, `Random.universalBits`, by finite rational operations. The theorem `Random.computable_universal` verifies the simultaneous conclusion for every parameter and listing. In [Greedy](CantorSpectrum/Greedy.lean) the next bit minimizes the sum of conditional probabilities of admitted finite tests. These test for blank blocks, [rational approximants](CantorSpectrum/CutScreens.lean) and [isolated approximate polynomial roots](CantorSpectrum/RootScreens.lean). [RootDetection](CantorSpectrum/RootDetection.lean) proves that a genuine relation would be detected. The definition is executable but enumerates very large finite sets. The common sequence is independent of the real input, which need not be computable.
+
 ## Deterministic constructions
 
 [OrbitSpectrum](adelic/OrbitSpectrum.lean) takes a nonintegral rational $A>1$ and a finite $\tau\ge6$ realized by a series with denominators $\lfloor A^{3^j}\rfloor$, a finite rational alphabet and infinite support. The theorem `Orbit.attainable` gives an explicit Cantor set with the same simultaneous law. The equivalent parameter condition in `Orbit.explicit` is that $t=2/\tau$ belongs to the ternary Cantor set and no shift of its digits $0,2$ is smaller than $t$.
@@ -43,7 +47,7 @@ $$
 \mu(x)=2,\qquad \mu(x+y)=6,\qquad \mu(x-y)=+\infty.
 $$
 
-[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at f570cc4](https://github.com/ixixi/reciprocal-floor-series/tree/f570cc49b9bfe5899de10a909936a791339f9379) for both finite estimates.
+[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at e92639a](https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284) for both finite estimates.
 
 ## The ratio and results including integer bases
 
@@ -62,11 +66,11 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 
 [`CantorSpectrum.floor_differences_independent`](CantorSpectrum/FloorFamily.lean) proves a further unconditional result. Fix any point $y$ of this explicit set. The family $(x-y)_{x\ne y}$ is algebraically independent over $\overline{\mathbb Q}$. Away from powers of two the common sign cancels. On any finite tuple of the remaining paths, a flip that affects only one path occurs infinitely often for each coordinate. These are precisely the sparsity and spanning conditions needed for the differences.
 
-The elementary build uses [reciprocal-floor-series at 52fd647](https://github.com/ixixi/reciprocal-floor-series/tree/52fd647657180ef05902fa70e1bc2192affe692e). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+The elementary build uses [reciprocal-floor-series at e92639a](https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
 
 ## Integer bases
 
-For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$ with $d=2$ or $3$. [Theorem 7.1](CantorSpectrum/IntegerCase.lean) gives exponents $\infty,d^2,d$ in the three cases of the law. Thus at $d=2$ the whole image has the law for $\tau=4$. The proof of `DoublePower.spectrum_subset` selects an algebraically independent Cantor subset inside this image. The selection uses the Baire category theorem.
+For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$. For **every integer** $d\ge2$, `integer_image` in [IntegerCase](CantorSpectrum/IntegerCase.lean) proves that the entire image is an algebraically independent Cantor set. For $d=2,3$ Theorem 7.1 gives exponents $\infty,d^2,d$ in the three cases of the law. In particular `DoublePower.spectrum` gives $\tau=4$ on the entire image for $d=2$.
 
 [Lemma 7.2](CantorSpectrum/IntegerCase.lean) applies to any sequence $a(j)$ in a finite rational alphabet with infinite support. The exponent of $\sum_{j\ge1} a(j) A^{-2^j}$ is
 
@@ -117,7 +121,7 @@ lake build
 lake env lean Verify.lean
 ```
 
-This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of six declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 85,341 declarations including dependencies.
+This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of six declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 With `leanexport` and `con-ron` installed, replay the proofs from `adelic/` with
 
@@ -142,17 +146,17 @@ lake env lean -DwarningAsError=true checks/IntegerCase.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 85 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. An independent con-ron replay accepted 39,739 declarations including dependencies. The independent comparison below covers the ratio theorem.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. The 89 declarations in this audit and 20 in [the integer-base checks](checks/IntegerCase.lean) use only the standard axioms.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
 ```bash
-lake build SpectrumReview.Challenge CantorSpectrum.Certificate
+lake build SpectrumReview.Challenge SpectrumReview.Solution
 lake comparator
 ```
 
-The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate proof placeholder. Neither the main library nor the solution imports it. Comparator targets only the unconditional ratio theorem. Local checks included a sandboxed run from a fresh source archive and a separate replay of the solution export with con-ron.
+The [standalone challenge](SpectrumReview/Challenge.lean) includes both the existence and complete exponent law for every real parameter and the prefix-ratio calculation. Only these statement templates have proof placeholders. The [solution](SpectrumReview/Solution.lean) imports the proofs independently.
 
 ## Use of AI
 
-OpenAI Codex developed the Lean proofs, drafted the English manuscript and developed the sparse correction and finite counting proofs in Sections 3 and 5. No independent peer review or priority claim is implied.
+OpenAI Codex developed the Lean proofs, drafted the English manuscript and developed the sparse correction and finite counting proofs in Sections 3–5. No independent peer review or priority claim is implied.

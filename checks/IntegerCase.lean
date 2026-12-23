@@ -41,8 +41,8 @@ example (e : Listing) (x y : Path) (hxy : x ≠ y) :
   norm_num [prediction, Fin.sum_univ_two, Fin.exists_fin_two, sub_eq_add_neg] at hp hm ⊢
   exact ⟨hp,hm⟩
 
-example (e : Listing) : ∃ K ⊆ Set.range (DoublePower.point 2 e), Spectrum 4 K :=
-  DoublePower.spectrum_subset (by decide) e
+example (e : Listing) : Spectrum 4 (Set.range (DoublePower.point 2 e)) :=
+  DoublePower.spectrum (by decide) e
 
 example (e : Listing) (x y : Path) (hxy : x ≠ y) :
     exponent (point 2 e x) = 3 ∧ exponent (point 2 e x + point 2 e y) = 9 ∧
@@ -74,8 +74,8 @@ set_option pp.funBinderTypes true
 #check CantorSpectrum.DoublePower.injective_point
 #check CantorSpectrum.DoublePower.cantor
 #check CantorSpectrum.DoublePower.gap_formula
-#check CantorSpectrum.Selection.independent
-#check CantorSpectrum.DoublePower.spectrum_subset
+#check CantorSpectrum.integer_independent
+#check CantorSpectrum.DoublePower.spectrum
 
 #print axioms CantorSpectrum.integer_partial_sum
 #print axioms CantorSpectrum.integer_gap_formula
@@ -93,5 +93,11 @@ set_option pp.funBinderTypes true
 #print axioms CantorSpectrum.DoublePower.injective_point
 #print axioms CantorSpectrum.DoublePower.cantor
 #print axioms CantorSpectrum.DoublePower.gap_formula
-#print axioms CantorSpectrum.Selection.independent
-#print axioms CantorSpectrum.DoublePower.spectrum_subset
+#print axioms CantorSpectrum.integer_independent
+#print axioms CantorSpectrum.DoublePower.spectrum
+
+#check CantorSpectrum.integer_cubic_independent
+#print axioms CantorSpectrum.integer_cubic_independent
+
+#check CantorSpectrum.integer_image
+#print axioms CantorSpectrum.integer_image
