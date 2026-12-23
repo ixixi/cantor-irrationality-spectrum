@@ -2,7 +2,8 @@
   "challenge_module": "SixReview.Challenge",
   "solution_module": "SixReview.Solution",
   "theorem_names": [
-    "CantorCertificate.explicit_six"
+    "CantorCertificate.explicit_six",
+    "CantorCertificate.joint"
   ],
   "permitted_axioms": [
     "propext",

@@ -25,24 +25,27 @@
 \maketitle
 \vspace{-1.4em}
 \begin{abstract}
-For every finite real $\tau\ge2$ we construct an algebraically independent Cantor set
-in which every point has irrationality exponent two, every sum of two distinct
-points has exponent $\tau$, and every difference of distinct points is Liouville.
-We determine the exponent of every nontrivial rational linear combination of
-distinct points in the set. For a nonzero coefficient sum, the exponent is $\tau$ if some coefficient
-is half that sum, and two otherwise. If the coefficients sum to zero, the combination is Liouville.
-Almost every sequence of fair bits works simultaneously for all
-real $\tau\ge2$ and all orderings of the finite words in our construction.
-A recursion on finite words selects one such sequence. Each step
-compares two rational scores, with ties resolved in favour of zero.
-For any nonintegral rational $A>1$, signed reciprocals of $\fl{A^{3^j}}$
-give a deterministic construction for every finite exponent $\tau\ge6$
-attainable by a finite alphabet of rational coefficients on these
-denominators. Examples include $6$, $8$ and $18$. With denominators
-$A^{d^j}$ for integers $A,d\ge2$, the full image of the prefix rule is
-algebraically independent and the three exponents are $d$, $d^2$ and
-$+\infty$. Lean~4 verifies these results, including universality
-for the output of the bit algorithm.
+For every real $\tau\ge2$ we construct an algebraically independent
+Cantor set in which points have irrationality exponent two, sums of
+distinct pairs have exponent $\tau$, and differences are Liouville.
+We determine the exponent of every nontrivial rational linear combination
+from its coefficients. Almost every fair bit sequence works simultaneously
+for all $\tau$ and all orderings of the nonempty finite binary words.
+A recursion selects one such sequence by finite rational comparisons.
+For integers $A,d\ge2$, signed series with denominators $A^{d^j}$
+give the same coefficient rule with finite exponents $d$ and $d^2$.
+
+For nonintegral rational $A>1$, let $E$ be the set of exponents,
+including $+\infty$, of series with denominators $\fl{A^{3^j}}$,
+infinite support and a finite rational coefficient alphabet.
+Using only coefficients in $\{1,2,3\}$, we construct an algebraically
+independent Cantor set $K$ on which the triple of exponents of
+$2x-y$, $3x-y$ and $3x-2y$ equals $F(y)$ whenever $x\ne y$.
+The continuous map $F$ on $K$ has range $E^3\setminus\{(2,2,2)\}$
+and every fiber is Cantor. We prove the corresponding law for all
+reduced ratios $u/v>1$ from each alphabet $\{1,\ldots,m\}$, $m\ge2$.
+The vector of twos must be omitted if every fiber is to be Cantor.
+The results are formalized in Lean~4.
 \par\smallskip
 {\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11J82, 11J85, 28A80.
 \par\noindent\textit{Keywords.} Irrationality exponent, algebraic independence, Cantor sets.\par}
@@ -76,6 +79,14 @@ Thus $\mu(x)=2$, $\mu(x+y)=\tau$ and $\mu(x-y)=+\infty$ for distinct
 $x,y\in K_\tau$. Sums of three or more distinct points have exponent two.
 The coefficient vector $(2,1,1)$ gives exponent $\tau$. Individual zero
 coefficients cause no change. At $\tau=2$ the finite alternatives coincide.
+
+We can also vary the exponents \emph{within} a single set.
+In Section~\ref{jointsec} we keep $\mu(x)=\mu(x+y)=2$ and
+$\mu(x-y)=+\infty$. For any fixed $x$ in the set, we can prescribe
+$\mu(2x-y)$ and $\mu(3x-y)$ independently over the entire spectrum
+of the chosen floor denominators. Each prescription holds on a Cantor
+subset of points $y\ne x$. The construction also determines the
+exponent of every nontrivial rational linear combination.
 
 The difference law alone forces a restriction on the size of $K_\tau$.
 
@@ -116,11 +127,12 @@ for $\tau>2$, a third exponent of our choice. The coefficients alone
 decide which occurs, in every arity. Moreover, Proposition~\ref{ai}
 and Theorems~\ref{six} and~\ref{orbit} prove independence for the entire
 images of their respective constructions, almost surely in the first case.
-Section~\ref{integersec} uses the same sign rule at integer bases.
-With denominators $A^{d^j}$ the exponents of $x$, $x+y$ and $x-y$
-for distinct points are respectively $d$, $d^2$ and $+\infty$.
-Thus $d=2$ gives \eqref{law} with $\tau=4$. Each coordinate uses
-every exponent $d^j$. The integer-base criterion of \cite{F} detects
+For integers $A,d\ge2$, Theorem~\ref{integer} gives an algebraically
+independent Cantor set of signed series with denominators $A^{d^j}$.
+The three cases of \eqref{law} give $+\infty$, $d^2$ and $d$,
+respectively. Thus $d=2$ gives \eqref{law} with $\tau=4$.
+Every coordinate uses every exponent $d^j$.
+The integer-base criterion of \cite{F} detects
 independence from the recurring sign vectors on this common support.
 
 \paragraph{Points and sums.}
@@ -196,23 +208,26 @@ many coordinates and the tail beyond $N$ has absolute value at most $2^{-N}$.
 \begin{theorem}\label{universal}
 Almost surely one sequence $(b_j)$ has the following property.
 For every real $\tau\ge2$, every integer $n_1>\tau+2$ and every
-bijective listing of the nonempty binary words, the image in
+bijective listing of the nonempty finite binary words, the image in
 \eqref{random} is an algebraically independent Cantor set over $\A$
 satisfying \eqref{law}.
 \end{theorem}
 
-To select one sequence, fix the test enumeration of
-Section~\ref{algorithm}. For a word $w$ of length $n$ let $Q_n(w,x)$
-be the total score of its child $wx$, including the tests admitted
-through stage $n$.
+To select one sequence explicitly, fix the enumeration of finite
+tests in Section~\ref{algorithm}, with each family scheduled in all
+four residue classes modulo four. For a word $w$ of length $n$ let
+$Q_n(w,x)$ be the sum of the scores at its child $wx$ of all tests
+admitted through stage $n$, counted with multiplicity.
 
 \begin{theorem}\label{effective}
-There is a unique sequence $(b_j)_{j\ge1}$ satisfying
+Starting with the empty word, choose the bits by the rule
 \[
  b_{n+1}=1\quad\Longleftrightarrow\quad
  Q_n(b_1\cdots b_n,1)<Q_n(b_1\cdots b_n,0)\qquad(n\ge0).
 \]
-This sequence has the simultaneous property of Theorem~\ref{universal}.
+Each step compares rational numbers and chooses zero in case of a tie.
+The rule determines a unique sequence, which has the simultaneous
+property of Theorem~\ref{universal}.
 \end{theorem}
 
 The parameters and the listing may be chosen after seeing the bits.
@@ -483,18 +498,19 @@ is the conditional mass given that prefix, computed by counting
 extensions. Once the prefix reaches the test length the score is zero
 or one. At every prefix the two child scores average to the parent score.
 
-Take an effective enumeration of families of tests indexed by an
-integer $d\ge0$, together with a residue $\delta\in\{0,1,2,3\}$.
-Each family must appear with every residue. The tests must be computable. We will obtain eventual avoidance for
-each fixed family of mass $O(d^5 2^{-d})$ as $d\to\infty$.
-Other computable tests may be included without this bound.
-For definiteness we use the numbering in \code{Random.Greedy.tests}:
-a code decodes into a residue and test data, with an invalid code
-assigned to the blank test of residue zero.
+We fix the effective numbering specified in Section~\ref{formal}.
+Each code $i\ge0$ specifies a residue $\delta\in\{0,1,2,3\}$ and a
+family of tests indexed by $d\ge0$. The three kinds of families below
+test for an interval of zeros, a rational approximation or an isolated
+approximate polynomial root. Every choice of family data occurs with
+each of the four residues. A code that fails to decode selects the
+first family with residue zero.
+
 At stage $n$, after $n$ bits, consider codes $0,\ldots,n$, each at
-$d=4n+\delta$. Admit a test only if its mass is at most $2^{-3n-1}$.
-Keep all tests admitted so far, counting repeats. Choose the child with
-smaller total score, breaking ties in favour of zero.
+$d=4n+\delta$ for its own residue. Admit each test if and only if its
+mass is at most $2^{-3n-1}$. Keep all tests admitted so far, counting
+repeats. Choose the child with smaller total score, breaking ties in
+favour of zero.
 
 Conditioning on $n$ bits increases mass by at most $2^n$. Consequently
 the new tests add at most
@@ -503,47 +519,65 @@ the new tests add at most
 \]
 to the total score. The choice of child does not increase this total,
 so after $n+1$ bits it is at most $1-2^{-n-1}$. An admitted test can
-therefore never be violated. Every fixed family satisfying the bound is admitted for all
-large $d$, since the mass bound beats the threshold along each of
-the four residue classes. We need no effective bound for the implied
-constant.
+therefore never be violated. For any fixed family of mass
+$O(d^5 2^{-d})$, choose one code for each residue. Eventually all four
+codes are at most $n$ and the masses at $d=4n+\delta$ are below the
+threshold, since $n^5 2^{-4n}=o(2^{-3n})$. This gives avoidance for
+every sufficiently large $d$ without computing the implied constant.
 
 \subsection{The tests}
-First exclude sequences for which $b_{d+1},\ldots,b_{2d}$ are all zero.
-The mass is $2^{-d}$. Avoidance for large $d$ ensures $V_t>0$
-eventually for every schedule.
+The numbering includes zero values of all natural number parameters.
+The mass estimates below are needed only under the indicated hypotheses.
 
-Second use the finite tests at the end of Section~\ref{approx}, one
-family for each integer triple $C,R,S$ with $C,R\ge1$ and $S\ne0$.
-Use a coefficient bound $C$ large enough to include the two units
-of slack in the truncation error. Enumerate the five indices below
-$Rd$, the bounded integer digits, the middle coefficient and reduced
-fractions with denominator below $2^{m+1}$ and absolute numerator
-at most $3C2^{m+1}$. The last restriction follows from boundedness
-of the truncation and the allowed error $C2^{-N}$. The same count
-works without the lower cutoff on the denominator. In the zero
-determinant case, summing over all powers of two up to $2^m$ still
-costs $O_C(2^m)$. The resulting mass is $O_{C,R}(d^5 2^{-d})$.
+\paragraph{Intervals of zeros.}
+The first test forbids words of length $2d$ with
+$b_{d+1},\ldots,b_{2d}$ all zero. Its mass is $2^{-d}$, including
+mass one at $d=0$. Avoidance for large $d$ ensures $V_t>0$
+eventually for every schedule by taking $d=n_t$.
 
-Finally fix a rational polynomial $P$ in $r$ variables and integers
-$D,M,l\ge1$. Put $J=d$, $k=(r+1)J$ and $L=Dk+J$.
+\paragraph{Rational approximations.}
+Use one family for each pair of integers $C,R\ge0$ and $S\in\Z$.
+Forbid a word of length $Rd$ if it has a witness of the following
+form. Take integers
+$0\le A,n,F,N,m<Rd$ with $A\le n\le F\le N$ and $2m+2+A+d\le N$.
+Take integer digits $h_j$ for $1\le j\le N$ and an integer $a$,
+all of absolute value at most $C$. The first $A$ digits are free.
+On $(A,n]$, $(n,F]$ and $(F,N]$ take $h_j$ equal to $S b_j$, $a b_j$
+and $S b_j$, respectively. If $a=0$ and $F+A+d>N$, also require
+$n\ge m+1+A+d$ and $F\ge2m+2+A+d$. Finally require a reduced fraction
+$p/q$ with $1\le q<2^{m+1}$ and $|p|\le3C2^{m+1}$ such that
+\[
+ \left|\sum_{j=1}^N h_j2^{-j}-p/q\right|\le C2^{-N}.
+\]
+The numerator bound follows from this inequality and $|h_j|\le C$.
+For $S\ne0$ the count in Section~\ref{approx} gives mass
+$O_{C,R}(d^5 2^{-d})$. Dropping the lower cutoff $2^m$ on $q$
+preserves that estimate. In the zero determinant case, summing over
+all powers of two up to $2^m$ still costs $O_C(2^m)$. For the
+application choose $C\ge\sum_i|c_i|+2$ to cover the truncation error.
+
+\paragraph{Isolated approximate roots.}
+Fix a rational polynomial $P$ in $r$ variables and nonnegative integers
+$D,M,l$. Put $J=d$, $k=(r+1)J$ and $L=Dk+J$.
 For a word $w$ of length $L$ write $U_w=\sum_{j=1}^L w_j2^{-j}$.
 Form all $r$ corrections $z_i=-2\sum_{j=1}^J a_{ij}2^{-j}$
 with arbitrary bits $a_{ij}$. Forbid $w$ if, for some such vector $z$,
 \[
  |P(U_w\one+z)|\le M2^{-L}
 \]
-and $w$ is the unique word passing this inequality among words with
-the same first $l$ and last $L-k$ bits. For $l>L$ pad the word on the right with zeros
-for the prefix comparison. For each choice of corrections and outer bits there is at
-most one forbidden word. Thus its mass is bounded by
+and $w$ is the unique word passing this inequality for the same $z$
+among words with the same first $l$ bits and the same bits after
+position $k$. For $l>L$ pad the word on the right with zeros for the
+prefix comparison. For $k\ge L$ the suffix is empty. Each choice of
+corrections and outer bits gives at most one forbidden word. For
+$D\ge1$ we have $k\le L$, so the mass is bounded by
 $2^{rJ+l+L-k-L}=2^{l-J}$.
 
 \begin{proof}[Proof of Theorem~\ref{effective}]
 The score comparison extends each finite word by exactly one bit.
 Induction gives compatible prefixes of every length and proves uniqueness.
 For the resulting sequence suppose that a
-nonzero rational polynomial vanishes at $x=U\one+y$ for some
+nonzero rational polynomial $P$ vanishes at $x=U\one+y$ for some
 admissible parameters and distinct paths. By the first family and
 Proposition~\ref{ai}, $P(y)\ne0$. As in Section~\ref{indsec}, choose
 $D,K,l\ge1$ with
@@ -718,8 +752,8 @@ We return to $P_j=\fl{A^{3^j}}$. Here the product bound of
 Theorem~\ref{explicit} is sharp for every combination.
 
 \begin{theorem}\label{six}
-Let $A>1$ be rational and nonintegral. For any listing of the nonempty
-binary words, the image $\{X_\omega:\omega\in\bits\}$ is an algebraically
+Let $A>1$ be rational and nonintegral. For any bijective listing of the
+nonempty finite binary words, the image $\{X_\omega:\omega\in\bits\}$ is an algebraically
 independent Cantor set over $\A$ satisfying \eqref{law} with $\tau=6$.
 \end{theorem}
 \begin{proof}
@@ -787,6 +821,193 @@ independence and hence injectivity. Uniform convergence gives continuity,
 so the image is Cantor. Finally, $1/4$ alternates with $3/4$ under
 the shift, and $3^{-m}$ shifts to $1$ in $m$ steps through increasing
 values. These give the stated examples.
+\end{proof}
+
+\section{A single set realizing many exponents}\label{jointsec}
+In Theorem~\ref{orbit} we choose $\tau$ before constructing the set.
+We now keep one set and vary the point at which we read the exponents.
+Fix a nonintegral rational $A>1$ and put
+\[
+ E=\mathcal M_A\cup\{+\infty\},\qquad
+ R_m=\{(u,v)\in\N^2:1\le v<u\le m,\ \gcd(u,v)=1\}.
+\]
+Give $E$ the topology of the extended real line. For a finite nonempty
+index set $R$ write $E_R=E^R\setminus\{(2)_{\rho\in R}\}$.
+
+\begin{theorem}\label{joint}
+For every integer $m\ge2$ there is a Cantor set $K$ algebraically
+independent over $\A$, each of whose points has an expansion
+$\sum_{j\ge1}a_j/P_j$ with $a_j\in\{1,\ldots,m\}$.
+There is a homeomorphism $K\to E_{R_m}\times\bits$ whose first
+coordinate $F$ satisfies, for all distinct $x,y\in K$,
+\[
+ \mu(x)=\mu(x+y)=2,\qquad \mu(x-y)=+\infty,\qquad
+ \mu(ux-vy)=F(y)_{(u,v)}\quad ((u,v)\in R_m).
+\]
+In particular $F$ is a continuous surjection with Cantor fibers.
+For every nontrivial rational linear combination $\sum_i c_i x_i$
+of distinct points of $K$, put $S=\sum_i c_i$. Its exponent is
+infinite if $S=0$ and is given by \eqref{jointlaw} below if $S\ne0$.
+\end{theorem}
+
+For $m=3$ the ordered triple
+\[
+ \big(\mu(2x-y),\ \mu(3x-y),\ \mu(3x-2y)\big)
+\]
+equals $F(y)$ for $x\ne y$ and ranges over $E^3\setminus\{(2,2,2)\}$.
+The Cantor fibers are those of $F$ on all of $K$. For a fixed $x\in K$,
+each fiber contains a Cantor subset avoiding $x$. In the product
+description it suffices to fix the first free bit opposite to that of
+$x$. In particular, any pair of values in $E$ can be prescribed for
+the first two entries on such a subset by setting the third to $+\infty$.
+
+\subsection{The law for linear combinations}
+Take any finite nonempty family of rational pairs
+$(u_\rho,v_\rho)_{\rho\in R}$ with $u_\rho>v_\rho>0$.
+We construct an algebraically independent Cantor set $K$ with
+coefficients drawn from these pairs and a homeomorphism
+$K\to E_R\times\bits$ with first coordinate $F$.
+For distinct $x_i\in K$ and $0\ne c\in\Q^r$ write $S=\sum_i c_i$.
+When $S=0$ the exponent is infinite. Otherwise we will have
+\begin{equation}\label{jointlaw}
+ \mu\left(\sum_i c_ix_i\right)
+ =\max\big(\{2\}\cup
+ \{F(x_i)_\rho:v_\rho S+(u_\rho-v_\rho)c_i=0\}\big).
+\end{equation}
+Taking the pairs in $R_m$ gives Theorem~\ref{joint}.
+Indeed, when $S\ne0$ cancellation requires $c_i$ to have the opposite
+sign to $S$. Thus $x$ and $x+y$ have exponent two.
+For $ux-vy$ with $(u,v)\in R_m$ we have $S=u-v>0$, so the condition
+can hold only at $y$, where it reads
+$v_\rho u=u_\rho v$. Reducedness then forces $(u_\rho,v_\rho)=(u,v)$.
+
+\subsection{Encoding the exponents}
+Let $C$ be the middle-thirds Cantor set, let $T$ shift the ternary digits
+$0,2$ one place to the left, and put
+\[
+ D=\{t\in C:t\le T^j t\text{ for all }j\ge0\}.
+\]
+This set is compact by continuity of $T$ on $C$. The map $t\mapsto2/t$,
+with $2/0=+\infty$, is a homeomorphism from $D$ to $E$ by
+\cite[Theorem~1.3]{F}. Every $t\in D$ other than $1$ has first digit
+zero. Indeed, on the upper third $t\le Tt=3t-2$ forces $t=1$.
+In particular $1$ is isolated in $D$.
+
+Use the parameter space
+\[
+ \Omega=\big(D^R\setminus\{(1)_{\rho\in R}\}\big)\times\bits ,
+ \qquad \omega=((t_\rho)_\rho,b).
+\]
+It is compact and homeomorphic to $E_R\times\bits$.
+Interleaving the ternary digits of the $t_\rho$ (replacing $2$ by $1$)
+with the free bits $b$ gives a continuous injection into $\bits$.
+This also identifies $\Omega$ with a Cantor space. To see this, split
+each current cell at stage $n$ by code bit $n$ if it varies there,
+and otherwise by any varying bit. Such a bit exists because a nonempty
+open cell still allows changes to sufficiently late free bits. Both
+children are nonempty and clopen. Compactness gives a point on each
+infinite branch, and fixing every code bit gives uniqueness. The
+continuous address map is therefore a homeomorphism.
+
+List all pairs $(\rho_k,w_k)$ of an index and a nonempty finite binary word
+once each, starting at $k=0$. In the block $k^2\le n<(k+1)^2$ put
+$\rho=\rho_k$ and write $t_\rho=\sum_{i\ge1}2d_i3^{-i}$.
+Use the word
+\[
+ \underbrace{1\cdots1}_{k+1}\ d_k\cdots d_1 .
+\]
+Set $a_n(\omega)=v_\rho$ except at a zero of this word for which
+$w_k$ is a prefix of the code of $\omega$. In that case use $u_\rho$.
+Each coefficient is locally constant, so
+$x(\omega)=\sum_{n\ge0}a_n(\omega)/P_{n+1}$ is continuous by uniform
+convergence.
+
+\subsection{Independence and the exponent}
+Fix distinct parameters $\omega_i$ and coefficients $c_i$ as above.
+All sufficiently late words match at most one of their codes, since
+$R$ is finite. Conversely, for every $i,\rho$ infinitely many blocks
+with index $\rho$ match just $\omega_i$. Use successively longer
+prefixes of its code.
+
+Write $b_n=\sum_i c_i a_n(\omega_i)$. If $S\ne0$, each block begins
+with $k+1$ copies of $v_\rho S\ne0$. If $S=0$, these positions vanish.
+In this case choose $i$ with $c_i\ne0$. The definition of $\Omega$
+gives some $\rho$ with $t_\rho(\omega_i)\ne1$. For this $\rho$ the
+first digit $d_1$ is zero. Every block with $k\ge1$ and label $\rho$
+matching just $\omega_i$ therefore ends with
+$b_{(k+1)^2-1}=(u_\rho-v_\rho)c_i\ne0$.
+
+Thus $b_n$ has infinite support in both cases. By \cite[Theorem~1.2]{F}
+the family is algebraically independent. In particular $x$ is injective,
+hence a homeomorphism onto its image $K$. Set
+$F(x(\omega))_\rho=2/t_\rho(\omega)$. This gives the claimed product
+decomposition. For $S=0$ the unbounded gaps already give infinite
+exponent by \cite[Theorem~1.1]{F}.
+
+Suppose $S\ne0$. If a late block matches $\omega_i$ alone, each zero
+of its word produces the coefficient $v_\rho S+(u_\rho-v_\rho)c_i$.
+When this coefficient vanishes, put $\theta_k=t_\rho(\omega_i)$.
+In all other cases, including a block with no match, put $\theta_k=1$.
+Thus the support in this block consists of $k+1$ initial ones followed
+by the first $k$ digits of $\theta_k$ in reverse order, with ternary
+twos replaced by ones.
+
+Let $t_*$ be the least of $1$ and the $t_\rho(\omega_i)$ for the
+cancellations in \eqref{jointlaw}. Since $\theta_k\in D$ we have
+$T^j\theta_k\ge\theta_k\ge t_*$ for all $j\ge0$ in every late block.
+Infinitely many blocks have $\theta_k=t_*$ by the single matches
+above, or simply because $t_*=1$. If $t_*=0$ these blocks end in $k$
+zeros, giving infinite exponent.
+
+For $t_*>0$ let $\eta_n=\mathbf1_{\{b_n\ne0\}}$ and set
+\[
+ s_0=0,\qquad s_{n+1}=(s_n+2\eta_n)/3.
+\]
+At a surviving position $n$ with a previous surviving term, the
+quotient in \cite[Theorem~1.1]{F} is
+\[
+ \frac{3^{n+1}}{\sum_{j<n}\eta_j3^{j+1}}=\frac{2}{s_n}.
+\]
+In the initial run
+$s_n$ increases weakly and reaches at least $1-3^{-(k+1)}$.
+After $i$ further digits, $0\le i\le k$, the first $i$ ternary digits
+agree with those of $T^{k-i}\theta_k$. The initial run supplies the next
+$k+1$ digits, all equal to two. Consequently
+\[
+ T^{k-i}\theta_k-3^{-k}\le s_{k^2+k+1+i}\le T^{k-i}\theta_k+3^{-i}.
+\]
+The lower bound persists into the next initial run with $t_*$
+in place of $T^{k-i}\theta_k$. At the end of each block with $\theta_k=t_*$
+the bounds agree to within $2\cdot3^{-k}$, and the next position
+survives. Thus the lower limit over surviving positions is $t_*$.
+The exponent is therefore $2/t_*$, the maximum in \eqref{jointlaw}.
+This proves Theorem~\ref{joint}.
+
+\subsection{Why the vector of twos is missing}
+\begin{proposition}\label{obstruction}
+Let $m\ge2$ be an integer and $A>1$ any rational number, including an integer.
+Suppose $x,y$ are algebraically independent over $\A$ and have expansions
+with coefficients in $\{1,\ldots,m\}$ on the denominators $P_j$.
+For some $(u,v)\in R_m$,
+\[
+ \max\{\mu(ux-vy),\mu(uy-vx)\}\ge6.
+\]
+Thus if $\mu(ux-vy)=F(y)_{(u,v)}$ holds for every $(u,v)\in R_m$
+and all distinct $x,y$ in such an independent set, at most one point can have all entries of
+$F$ equal to two.
+\end{proposition}
+\begin{proof}
+The two sequences differ infinitely often since otherwise $x-y$ is
+rational. After interchanging the points if necessary, the ratio of
+the coefficient of $y$ to that of $x$ takes some reduced value $u/v>1$
+infinitely often. Thus $ux-vy$ has infinitely many zero coefficients
+and also infinitely many nonzero coefficients, since it is irrational.
+There are arbitrarily late consecutive retained indices $j<j'$ with
+$j'\ge j+2$. For such a pair the numerator in \eqref{growthrate}
+is at least $9\cdot3^j$ and the denominator is at most
+$\tfrac32\,3^j$. The partial-sum lower bound in the proof of
+Theorem~\ref{explicit} applies to any bounded integer coefficients
+of infinite support. It gives $\mu(ux-vy)\ge6$.
 \end{proof}
 
 \section{Integer bases and geometric exponents}\label{integersec}
@@ -944,7 +1165,7 @@ space makes it a homeomorphism onto the full image.
 \end{proof}
 
 
-\section{Scope of the formal verification}
+\section{Scope of the formal verification}\label{formal}
 The declarations in the table belong to \code{CantorSpectrum}. Its predicate
 \code{Spectrum} combines the Cantor property, algebraic independence
 over $\A$ and \eqref{law}. The lemma \code{exponent\_eq} identifies
@@ -953,30 +1174,54 @@ mathlib's \code{LiouvilleWith}. The files
 \code{SpectrumReview/Challenge.lean} and \code{adelic/SixReview/Challenge.lean}
 state results with only mathlib definitions. The first includes
 Theorems~\ref{main} and~\ref{integer} and the second gives
-Theorem~\ref{six}. The corresponding \code{Solution.lean} files
+Theorems~\ref{six} and~\ref{joint}, including \eqref{jointlaw} for $R_m$.
+The corresponding \code{Solution.lean} files
 derive the statements from the library.
 
 Proposition~\ref{zero} corresponds to \code{dimension\_zero\_of\_differences}.
 For Theorem~\ref{universal}, \code{Random.ae\_universal} quantifies
 over $\tau$, $n_1$ and the listing inside the almost-sure conclusion.
-The sequence of Theorem~\ref{effective} starts at index zero in Lean.
+
+\paragraph{The numbering in Section~\ref{algorithm}.}
+The enumeration \code{Random.Greedy.tests} uses mathlib's
+\code{Encodable.decode} on the type
+\[
+ \operatorname{Fin}(4)\times
+ \operatorname{Option}\big((\N\times\N\times\Z)
+ \oplus (\mathcal P\times\N\times\N\times\N\times\N)\big),
+ \qquad \mathcal P=\operatorname{List}(\Q\times\operatorname{List}(\N)).
+\]
+Products associate to the right. The first component is the residue.
+An absent optional entry selects the interval of zeros for this residue.
+Failure to decode the whole pair selects the same test at residue zero.
+The two summands encode $(C,R,S)$ and $(P,r,D,M,l)$, respectively.
+A polynomial code lists terms, each given by a rational coefficient
+and a list of variable indices whose entries specify the factors.
+Indices start at zero and an index at least $r$ gives a zero factor.
+
+\paragraph{The executable rule.}
+Lean proves that the finite recursion produces the unique sequence
+specified by Theorem~\ref{effective} and that its output is universal.
+The implementation constructs each prefix by finite rational operations.
 In \code{Random.FiniteBits}, \code{word} constructs a word of length
 $n$ and \code{compatible} identifies its shorter prefixes.
-The theorem \code{output\_eq} identifies the last bit at stage $n+1$
-with \code{Random.universalBits} applied to $n$.
+The theorem \code{output\_eq} identifies $b_{n+1}$ with
+\code{Random.universalBits} applied to $n$, since Lean indexes bits
+from zero.
 The first two bits are evaluated in \code{checks/UniversalBits.lean}.
 
-The proofs of Theorems~\ref{six} and~\ref{orbit} use the floor
+\paragraph{Reciprocal series.}
+The proofs of Theorems~\ref{six}, \ref{orbit} and~\ref{joint} use the floor
 estimates of \cite{F}. In Theorem~\ref{integer} we use its
 independence criterion for all $d\ge2$ and prove the exponent
 formulas directly.
 
 \paragraph{Versions.}
-The \href{https://github.com/ixixi/cantor-irrationality-spectrum/tree/paper-20261224-rc1}{accompanying Lean sources} have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
-the \href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284}{reciprocal floor series library at \code{e92639a}}.
-For Theorems~\ref{six} and~\ref{orbit} the \code{adelic} build uses Lean 4.35.0-rc3,
+The \href{https://github.com/ixixi/cantor-irrationality-spectrum/tree/paper-20261224-rc2}{accompanying Lean sources} have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
+the \href{https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5}{reciprocal floor series library at \code{d343f2d}}.
+For Theorems~\ref{six}, \ref{orbit} and~\ref{joint} the \code{adelic} build uses Lean 4.35.0-rc3,
 mathlib \code{5e0c4e5} and
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284/adelic}{the library's \code{adelic} package at \code{e92639a}}.
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5/adelic}{the library's \code{adelic} package at \code{d343f2d}}.
 In \code{ExplicitSix.lean} the proof applies
 \code{explicit\_of\_finite\_estimates} to the two estimates
 \code{separation\_rat} and \code{prefix\_estimate\_rat} from
@@ -1004,7 +1249,8 @@ Theorems~\ref{main} and~\ref{universal} &
 Section~\ref{algorithm}, rational scores &
 \code{Random.Greedy.tests}, \code{Random.FiniteBits.score}\\
 Theorem~\ref{effective}, recursion and universality &
-\code{Random.FiniteBits.rule\_iff}, \code{unique\_universal}\\
+\code{Random.FiniteBits.rule\_iff},
+\code{Random.FiniteBits.unique\_universal}\\
 Proposition~\ref{growth} &
 \code{growth\_eq\_subsequence}, \code{subsequence\_trichotomy}\\
 Theorem~\ref{explicit} &
@@ -1014,6 +1260,12 @@ Theorem~\ref{differences} &
 Theorem~\ref{six} & \code{explicit\_six}, \code{spectrum\_six}\\
 Theorem~\ref{orbit} & \code{Orbit.explicit}, \code{Orbit.attainable},
 \code{Orbit.eight}, \code{Orbit.powers}\\
+Theorem~\ref{joint} and the triple &
+\code{Joint.joint\_spectrum}, \code{Joint.three\_letters}\\
+General pairs in \eqref{jointlaw} &
+\code{Joint.family\_exists}, \code{Joint.growth\_law}\\
+Proposition~\ref{obstruction} &
+\code{Joint.ratio\_obstruction}, \code{Joint.all\_two\_fiber\_subsingleton}\\
 Lemma~\ref{double} &
 \code{DoublePower.full}, \code{DoublePower.isolated}, \code{DoublePower.sparse}\\
 Lemma~\ref{higher} & \code{PowerGap.exact\_formula}\\
@@ -1029,9 +1281,12 @@ Sections~\ref{indsec} and~\ref{approx} using sparse corrections and finite prefi
 construction beyond six. GPT~6.3 Astra also suggested computing a universal sequence and the integer-base
 independence criterion used in Theorem~\ref{integer}. Codex developed
 the proofs of Theorems~\ref{orbit} and~\ref{integer}.
+Astra suggested realizing the full spectrum of $\mu(2x-y)$ on one set.
+Codex extended this construction to simultaneous ratios and proved
+the restriction on the vector of twos.
 
 \begin{thebibliography}{9}
-\small
+\small\raggedright
 \setlength{\itemsep}{2pt}
 \bibitem{B} Y. Bugeaud,
 \href{https://irma.math.unistra.fr/~bugeaud/travaux/IrratK1.pdf}{Diophantine approximation and Cantor sets},
@@ -1049,9 +1304,9 @@ the proofs of Theorems~\ref{orbit} and~\ref{integer}.
 \href{https://doi.org/10.4064/fm-61-2-165-169}{Algebraic independence and measure},
 \emph{Fund. Math.} \textbf{61} (1967), 165--169.
 \bibitem{F} Y. Odagiri,
-\href{https://github.com/ixixi/reciprocal-floor-series/blob/paper-20261224-rc1/paper/preprint.pdf}
+\href{https://github.com/ixixi/reciprocal-floor-series/blob/paper-20261224-rc2/paper/preprint.pdf}
 {Irrationality exponents and algebraic independence of reciprocal floor series},
-preprint (2026), \code{paper-20261224-rc1}.
+preprint (2026), \code{paper-20261224-rc2}.
 \bibitem{S} J. Schleischitz,
 Metric results on sumsets and Cartesian products of classes of Diophantine sets,
 \emph{Results Math.} \textbf{78} (2023), no.~6, Paper No.~215.

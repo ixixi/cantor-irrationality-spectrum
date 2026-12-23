@@ -31,3 +31,33 @@ example (e : Listing) (x y : Set.range (Orbit.value (1/4) (3/2) e)) (h : x ≠ y
 
 #check CantorCertificate.explicit_six
 #print axioms CantorCertificate.explicit_six
+
+#check CantorSpectrum.Joint.varying_blocks
+#print axioms CantorSpectrum.Joint.varying_blocks
+
+#check CantorSpectrum.Joint.growth_law
+#print axioms CantorSpectrum.Joint.growth_law
+
+#check CantorSpectrum.Joint.omega_cantor
+#print axioms CantorSpectrum.Joint.omega_cantor
+
+#check CantorSpectrum.Joint.rateHomeo
+#print axioms CantorSpectrum.Joint.rateHomeo
+
+#check CantorSpectrum.Joint.family_exists
+#print axioms CantorSpectrum.Joint.family_exists
+
+#check CantorSpectrum.Joint.joint_spectrum
+#print axioms CantorSpectrum.Joint.joint_spectrum
+
+#check CantorSpectrum.Joint.three_letters
+#print axioms CantorSpectrum.Joint.three_letters
+
+#check CantorSpectrum.Joint.ratio_obstruction
+#print axioms CantorSpectrum.Joint.ratio_obstruction
+
+#check CantorSpectrum.Joint.all_two_fiber_subsingleton
+#print axioms CantorSpectrum.Joint.all_two_fiber_subsingleton
+
+#check CantorCertificate.joint
+#print axioms CantorCertificate.joint

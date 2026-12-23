@@ -12,6 +12,20 @@ For a fixed finite real $\tau\ge2$, the main theorem provides one Cantor set $K\
 
 Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. **Lean proves this law for every real $\tau\ge2$.** There are also deterministic constructions at every finite exponent $\tau\ge6$ attainable by a reciprocal floor series, including $6,8,18$.
 
+## A single set realizing all admissible ratios
+
+Fix a nonintegral rational $A>1$. Let $E$ be the set of irrationality exponents, including infinity, of series with denominators $\lfloor A^{3^j}\rfloor$, a finite rational coefficient alphabet and infinite support.
+
+[Three letters](adelic/JointRatios.lean) suffice for an algebraically independent Cantor set $K$ in which each point and each sum of two distinct points has exponent two and each difference is Liouville. For distinct $x,y\in K$,
+
+$$
+\big(\mu(2x-y),\mu(3x-y),\mu(3x-2y)\big)=F(y).
+$$
+
+The map $F$ is continuous on $K$ with range $E^3\setminus\{(2,2,2)\}$ and Cantor fibers. For every fixed $x$ and every prescribed pair of exponents in $E$, a Cantor set of $y\ne x$ realizes the first two coordinates.
+
+[Joint.joint_spectrum](adelic/JointRatios.lean) gives the full law for all reduced pairs $1\le v<u\le m$, with coefficients in $\{1,\ldots,m\}$. The [product representation](adelic/JointSpectrum.lean) includes the formula for every nonzero rational linear combination. The [obstruction](adelic/JointObstruction.lean) proves that the all-two fiber can contain at most one point, even for integer bases.
+
 ## General real exponents
 
 The [main theorem](CantorSpectrum/FairSpectrum.lean) takes only the stated lower bound on $\tau$.
@@ -47,7 +61,7 @@ $$
 \mu(x)=2,\qquad \mu(x+y)=6,\qquad \mu(x-y)=+\infty.
 $$
 
-[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at e92639a](https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284) for both finite estimates.
+[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at d343f2d](https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5) for both finite estimates.
 
 ## The ratio and results including integer bases
 
@@ -66,13 +80,13 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 
 [`CantorSpectrum.floor_differences_independent`](CantorSpectrum/FloorFamily.lean) proves a further unconditional result. Fix any point $y$ of this explicit set. The family $(x-y)_{x\ne y}$ is algebraically independent over $\overline{\mathbb Q}$. Away from powers of two the common sign cancels. On any finite tuple of the remaining paths, a flip that affects only one path occurs infinitely often for each coordinate. These are precisely the sparsity and spanning conditions needed for the differences.
 
-The elementary build uses [reciprocal-floor-series at e92639a](https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+The elementary build uses [reciprocal-floor-series at d343f2d](https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
 
 ## Integer bases
 
 For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$. For **every integer** $d\ge2$, `integer_spectrum` in [IntegerCase](CantorSpectrum/IntegerCase.lean) proves that the entire image is an algebraically independent Cantor set with exponents $\infty,d^2,d$ in the three cases of the law. In particular `DoublePower.spectrum` gives $\tau=4$ on the entire image for $d=2$.
 
-[Lemma 7.2](CantorSpectrum/IntegerCase.lean) applies to any sequence $a(j)$ in a finite rational alphabet with infinite support. The exponent of $\sum_{j\ge1} a(j) A^{-2^j}$ is
+[Lemma 8.2](CantorSpectrum/IntegerCase.lean) applies to any sequence $a(j)$ in a finite rational alphabet with infinite support. The exponent of $\sum_{j\ge1} a(j) A^{-2^j}$ is
 
 - $2$ when only finitely many coefficients vanish (`DoublePower.full`).
 - $4$ when infinitely many coefficients vanish and the zeros are eventually isolated (`DoublePower.isolated`).
@@ -117,11 +131,11 @@ From the repository root run
 cd adelic
 lake resolve-deps
 lake exe cache get
-lake build ExplicitSix SixReview.Challenge SixReview.Solution
+lake build ExplicitSix JointObstruction SixReview.Challenge SixReview.Solution
 lake env lean Verify.lean
 ```
 
-This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of seven declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of 17 declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 With `leanexport` and `con-ron` installed, replay the proofs from `adelic/` with
 
@@ -160,7 +174,7 @@ lake comparator
 
 The [standalone challenge](SpectrumReview/Challenge.lean) states the complete existence law for every real parameter, the prefix-ratio calculation and the explicit integer-base image for every integer ratio, including four at $d=2$. The [solution](SpectrumReview/Solution.lean) imports the proofs independently.
 
-The [second challenge](adelic/SixReview/Challenge.lean) gives the explicit image at six for every nonintegral rational base greater than one. Its [solution](adelic/SixReview/Solution.lean) uses the combined build. Run `lake comparator` separately from `adelic/` after building those modules. Each challenge uses only mathlib, and only the statement templates contain proof placeholders.
+The [second challenge](adelic/SixReview/Challenge.lean) gives the explicit image at six and the joint spectrum for every integer alphabet size $m\ge2$ and nonintegral rational base above one. Its [solution](adelic/SixReview/Solution.lean) uses the combined build. Run `lake comparator` separately from `adelic/` after building those modules. Each challenge uses only mathlib, and only the statement templates contain proof placeholders.
 
 ## Use of AI
 
