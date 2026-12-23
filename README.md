@@ -62,7 +62,13 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 
 [`CantorSpectrum.floor_differences_independent`](CantorSpectrum/FloorFamily.lean) proves a further unconditional result. Fix any point $y$ of this explicit set. The family $(x-y)_{x\ne y}$ is algebraically independent over $\overline{\mathbb Q}$. Away from powers of two the common sign cancels. On any finite tuple of the remaining paths, a flip that affects only one path occurs infinitely often for each coordinate. These are precisely the sparsity and spanning conditions needed for the differences.
 
-The elementary build uses [reciprocal-floor-series at 116ef21](https://github.com/ixixi/reciprocal-floor-series/tree/116ef21c8f075cf27ebd1a1631ef859798f33038). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+The elementary build uses [reciprocal-floor-series at 52fd647](https://github.com/ixixi/reciprocal-floor-series/tree/52fd647657180ef05902fa70e1bc2192affe692e). The exponent bound uses the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+
+## Integer bases
+
+For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$ with $d=2$ or $3$. [Theorem 7.1](CantorSpectrum/IntegerCase.lean) gives exponents $\infty,d^2,d$ in the three cases of the law. Thus at $d=2$ the whole image has the law for $\tau=4$. The proof of `DoublePower.spectrum_subset` selects an algebraically independent Cantor subset inside this image. The selection uses the Baire category theorem.
+
+For $d=2$ the upper bound uses Hankel matrices supported on powers of two. The proof for $d=3$ uses the exact integer-base formula from the companion library. Both proofs work for every listing. [The integer-base audit](checks/IntegerCase.lean) checks 18 declarations. Their only axioms are `propext`, `Classical.choice` and `Quot.sound`. A separate con-ron replay accepted 31,657 declarations including dependencies.
 
 ## Scope of the verification
 
@@ -124,6 +130,7 @@ lake resolve-deps
 lake exe cache get
 lake build
 lake env lean checks/Cases.lean
+lake env lean -DwarningAsError=true checks/IntegerCase.lean
 lake env lean checks/Verify.lean
 ```
 

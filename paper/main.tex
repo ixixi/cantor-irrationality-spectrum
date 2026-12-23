@@ -36,8 +36,10 @@ real $\tau\ge2$ and all orderings of the finite words in our construction.
 For any nonintegral rational $A>1$, signed reciprocals of $\fl{A^{3^j}}$
 give a deterministic construction for every finite exponent $\tau\ge6$
 attainable by a finite alphabet of rational coefficients on these
-denominators. Examples include $6$, $8$ and $18$. Lean~4 verifies
-the simultaneous law for both constructions.
+denominators. Examples include $6$, $8$ and $18$. At integer bases the same
+prefix rule with denominators $A^{2^j}$ gives the law with $\tau=4$,
+and an algebraically independent Cantor subset inherits it.
+Lean~4 verifies all three constructions.
 
 \end{abstract}
 
@@ -99,7 +101,10 @@ Theorem~\ref{main} assigns both behaviours within a single set and,
 for $\tau>2$, a third exponent of our choice. The coefficients alone
 decide which occurs, in every arity. Moreover, Proposition~\ref{ai}
 and Theorems~\ref{six} and~\ref{orbit} prove independence for the entire
-images of the constructions, almost surely in the first case.
+images of their respective constructions, almost surely in the first case.
+Section~\ref{integersec} gives a different example at $\tau=4$. There
+we obtain the exponent law on the full image and then select an
+algebraically independent Cantor subset.
 
 \paragraph{Points and sums.}
 Bugeaud \cite[Theorem~2]{B} constructs uncountably many points of each
@@ -565,31 +570,6 @@ which is impossible for a nonconstant polynomial in characteristic zero.
 The passage to $\A$ is the same as in Proposition~\ref{ai}.
 \end{proof}
 
-\paragraph{Comparison with integer bases.}
-If $A\ge2$ is an integer, every earlier denominator divides $P_{j_\ell}$.
-After scaling $c$ to an integer vector as in Theorem~\ref{explicit},
-we therefore have $P_{j_\ell}s_\ell\in\Z$.
-For $d=2,3$ consider the same signs with
-denominators $A^{d^j}$. Zhang's formula \cite[Theorem~1, (1.2)]{Z}
-applies with $u_\ell=d^{j_\ell}$ and $\lambda_\ell=a(j_\ell)$.
-The ratios are at least two and the nonzero rational coefficients
-have bounded height because their range is finite. It follows that
-\[
- \mu\left(\sum_{\ell\ge1} a(j_\ell)A^{-d^{j_\ell}}\right)
- =\limsup_{\ell\to\infty} d^{j_{\ell+1}-j_\ell}.
-\]
-Indeed, the series is irrational by the cited theorem, so reduction
-of the approximants preserves the supremum. The proof of
-Proposition~\ref{growth} gives successive gaps tending to infinity,
-having upper limit two, or eventually equal to one, respectively,
-in the three cases of \eqref{law}. Thus the exponents are
-$+\infty,9,3$ for $d=3$ and $+\infty,4,2$ for $d=2$.
-In particular $d=2$ gives \eqref{law} at $\tau=4$. The map from paths
-is continuous by uniform convergence and injective by irrationality
-of the differences. Its image therefore contains an algebraically
-independent Cantor subset by \cite[Theorem~2]{M67}, which inherits
-the law.
-
 \paragraph{Nonintegral rational bases.}
 We return to $P_j=\fl{A^{3^j}}$. Here the product bound of
 Theorem~\ref{explicit} is sharp for every combination.
@@ -666,14 +646,115 @@ the shift, and $3^{-m}$ shifts to $1$ in $m$ steps through increasing
 values. These give the stated examples.
 \end{proof}
 
+\section{Integer bases and the exponent four}\label{integersec}
+For an integer base $A\ge2$ the last denominator clears all earlier
+terms. We keep the signs from Section~6 and change the growth of the
+denominators. For $d=2,3$ put
+\[
+ X_\omega^{(d)}=\sum_{j\ge1}\epsilon_j(\omega)A^{-d^j}.
+\]
+
+\begin{theorem}\label{integer}
+For either $d$ the image of the path space is Cantor. On distinct
+paths and for $c\in\Q^r\setminus\{0\}$ put $S=\sum_i c_i$. Then
+\[
+ \mu\biggl(\sum_i c_i X_{\omega_i}^{(d)}\biggr)
+ =\begin{cases}
+ +\infty & S=0,\\
+ d^2 & S\ne0,\ 2c_i=S\text{ for some }i,\\
+ d & \text{otherwise}.
+ \end{cases}
+\]
+For $d=2$ the image contains an algebraically independent Cantor
+subset satisfying \eqref{law} with $\tau=4$.
+\end{theorem}
+
+For the exponent formula one can apply Zhang \cite[Theorem~1, (1.2)]{Z}
+with $u_\ell=d^{j_\ell}$ and $\lambda_\ell=a(j_\ell)$. The ratios are
+at least two and the nonzero coefficients have bounded height. The
+resulting upper limit of $d^{j_{\ell+1}-j_\ell}$ gives the three cases
+by Proposition~\ref{growth}. We give a direct argument as well, since
+the upper bound for $d=2$ uses a different feature of the powers.
+
+\begin{proof}
+For $d=3$ use the elementary integer-base calculation of \cite[\S1]{F}.
+For $d=2$ clear the finite coefficient alphabet and write
+$z=\sum_{j\ge1}a(j)A^{-2^j}$ with bounded integer coefficients.
+By the prefix rule the support is infinite. In the first case it has
+unbounded gaps, in the second the zeros are eventually isolated and
+occur infinitely often, and in the third every sufficiently late term
+is nonzero. Truncation gives the claimed lower bounds, since the next
+nonzero term dominates the rest of the tail. This also proves irrationality.
+
+Set $v=4$ for isolated zeros and $v=2$ for full support on a tail. Fix a large integer
+$M$. For every large $q$ choose $X=A^{2^n}$ and $M\le\ell<2M$ with
+$X^\ell\le q<X^{\ell+1}$. This is possible since the next scale is $X^2$.
+Write
+\[
+ Xz=Z+\sum_{t\ge0} f_t X^{-t},\qquad
+ f_{2^i-1}=a(n+i)\quad(i\ge0),
+\]
+where $Z$ is an integer and the remaining $f_t$ are zero.
+Put $m=\ell+3$. We seek a nonzero integer polynomial
+$P(X)=\sum_{i<D}p_iX^i$ such that the first nonzero row
+$h_t=\sum_{i<D}p_i f_{t+i}$ satisfies $t\ge m-1$ and $D+t\le vm$.
+
+If every power of two occurs, take $D=m$ and annihilate the first $m-1$
+rows. The leading $m$ by $m$ Hankel matrix is nonsingular. Indeed,
+let $L$ be the least power of two at least $m$. For $m>1$, each row
+$i\ge L/2$ has just one nonzero entry, in column $L-1-i$ (indices
+start at zero). The same holds for columns $i\ge L/2$. Expansion along
+these rows and columns leaves the leading square of size $L-m<m$.
+Induction, starting with the empty square and $f_0\ne0$, proves the claim.
+
+For isolated omissions choose a power $m\le L<4m$ with $f_{L-1}\ne0$.
+If $L\le3m$, again annihilate the first $m-1$ rows with $D=m$.
+For the least $i$ with $p_i\ne0$, row $L-1-i$ is $p_i f_{L-1}\ne0$,
+so $t<L$. If $L>3m$, take $P(X)=X^{L-m}$. Its first nonzero row
+is $m-1$, since the preceding powers lie at or below $L/2$.
+
+For fixed $M$ a finite list of polynomials suffices, by the finite
+alphabet and the bounds on the rows used. Hence $XP(X)z$ differs from
+an integer by a quantity of absolute value $\asymp_M X^{-t}$.
+This is less than $1/(2q)$ for large $q$, since $t\ge\ell+2$.
+As $XP(X)p/q$ lies in $q^{-1}\Z$, it follows that
+\[
+ |z-p/q|\gg_M X^{-D-t}\ge q^{-v(1+3/M)}.
+\]
+Letting $M$ grow proves the upper bounds.
+
+Uniform convergence gives continuity, and irrationality of differences
+gives injectivity. For $d=2$, apply Mycielski's selection theorem
+\cite[Theorem~2]{M67}. Here is the selection argument used in Lean.
+For a continuous injection $f:\bits\to\R$, write a continuous map
+$g:\bits\to\bits$ as a sequence of continuous bit functions, each
+drawn from a discrete space. This product is a Baire space.
+For a nonzero rational polynomial in $r$ variables and an integer $n$,
+require nonvanishing on the $f\circ g$ images of all tuples with
+distinct length-$n$ prefixes. This is open by compactness. To see
+density, fix finitely many output bits and partition the domain into
+finitely many cylinders refining the length-$n$ prefixes and making
+the fixed bits constant. Each cylinder has infinitely many permissible
+image values under $f$. Choose one per cylinder to avoid the finitely
+many polynomial equalities on distinct cylinders. This is possible
+since their product is nonzero and cannot vanish on a product of
+infinite sets. A map constant on each cylinder realizes this choice.
+Intersecting the countably many open dense sets gives algebraic
+independence over $\Q$, hence over $\A$, and also injectivity.
+Take $f(\omega)=X_\omega^{(2)}$. The resulting Cantor subset inherits
+the law from the full image.
+\end{proof}
+
+
 \section{Scope of the formal verification}
 The formalization proves Proposition~\ref{growth} and
 Theorems~\ref{explicit}--\ref{orbit} unconditionally. In particular,
 \code{CantorSpectrum.explicit\_six} takes only a nonintegral rational
 base $A>1$ and a listing. The corollary \code{spectrum\_six} asserts
 existence without parameters. Its proof chooses $A=3/2$.
-The integer-base comparison using Zhang's theorem is outside
-the formalization.
+For Theorem~\ref{integer}, the Lean proof uses the elementary
+integer-base formula from \cite{F} for $d=3$, the Hankel argument
+for $d=2$, and the Baire selection proof above.
 
 For every real $\tau\ge2$, \code{spectrum\_exists} proves
 Theorem~\ref{main} without additional hypotheses.
@@ -720,13 +801,16 @@ Theorem~\ref{differences} &
 \code{floor\_differences\_independent}\\
 Theorem~\ref{six} & \code{explicit\_six}, \code{spectrum\_six}\\
 Theorem~\ref{orbit} & \code{Orbit.explicit}, \code{Orbit.attainable},
-\code{Orbit.eight}, \code{Orbit.powers}\\ \hline
+\code{Orbit.eight}, \code{Orbit.powers}\\
+Theorem~\ref{integer} &
+\code{integer\_linear}, \code{DoublePower.linear},\\
+& \code{Selection.independent},\newline \code{DoublePower.spectrum\_subset}\\ \hline
 \end{tabular}
 \end{center}
 
 \paragraph{Versions.}
 The accompanying Lean sources have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
-the \href{https://github.com/ixixi/reciprocal-floor-series/tree/116ef21c8f075cf27ebd1a1631ef859798f33038}{reciprocal floor series library at \code{116ef21}}.
+the \href{https://github.com/ixixi/reciprocal-floor-series/tree/52fd647657180ef05902fa70e1bc2192affe692e}{reciprocal floor series library at \code{52fd647}}.
 For Theorems~\ref{six} and~\ref{orbit} the \code{adelic} build uses Lean 4.35.0-rc3,
 mathlib \code{5e0c4e5} and
 \href{https://github.com/ixixi/reciprocal-floor-series/tree/f570cc49b9bfe5899de10a909936a791339f9379/adelic}{the library's \code{adelic} package at \code{f570cc4}}.
@@ -740,7 +824,7 @@ In \code{ExplicitSix.lean} the proof applies
 OpenAI Codex drafted the English manuscript, developed the Lean proofs,
 proved Theorem~\ref{differences}, and developed the proofs in
 Sections~3 and~5 using sparse corrections and finite prefix counts. Gemini Carbon and GPT~6.3 Astra suggested extending the deterministic
-construction beyond six. Codex developed the proof of Theorem~\ref{orbit}.
+construction beyond six. Codex developed the proofs of Theorems~\ref{orbit} and~\ref{integer}.
 
 \begin{thebibliography}{9}
 \small
@@ -758,9 +842,9 @@ construction beyond six. Codex developed the proof of Theorem~\ref{orbit}.
 \href{https://doi.org/10.4064/fm-61-2-165-169}{Algebraic independence and measure},
 \emph{Fund. Math.} \textbf{61} (1967), 165--169.
 \bibitem{F} Y. Odagiri,
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/491a595a68614c263e8873e9d41d8fc45431ecce/paper/preprint.pdf}
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/71da41568e2f069aac5fd32682b54e16888ed2c5/paper/preprint.pdf}
 {Irrationality exponents and algebraic independence of reciprocal floor series},
-preprint (2026), revision \code{491a595}.
+preprint (2026), revision \code{71da415}.
 \bibitem{S} J. Schleischitz,
 Metric results on sumsets and Cartesian products of classes of Diophantine sets,
 \emph{Results Math.} \textbf{78} (2023), no.~6, Paper No.~215.
