@@ -20,7 +20,7 @@
 \newcommand{\eps}{\varepsilon}
 \title{\bfseries Algebraically independent Cantor sets\\with prescribed irrationality exponents\\of linear combinations}
 \author{YURI ODAGIRI}
-\date{Preprint \enspace$\cdot$\enspace 23 December 2026}
+\date{Preprint \enspace$\cdot$\enspace 24 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.4em}
@@ -33,15 +33,16 @@ distinct points in the set. For a nonzero coefficient sum, the exponent is $\tau
 is half that sum, and two otherwise. If the coefficients sum to zero, the combination is Liouville.
 Almost every sequence of fair bits works simultaneously for all
 real $\tau\ge2$ and all orderings of the finite words in our construction.
-We also construct one such sequence by a deterministic algorithm
-using only finite rational calculations for each bit.
+A recursion on finite words selects one such sequence. Each step
+compares two rational scores, with ties resolved in favour of zero.
 For any nonintegral rational $A>1$, signed reciprocals of $\fl{A^{3^j}}$
 give a deterministic construction for every finite exponent $\tau\ge6$
 attainable by a finite alphabet of rational coefficients on these
-denominators. Examples include $6$, $8$ and $18$. At integer bases the same
-prefix rule with denominators $A^{2^j}$ gives an algebraically
-independent Cantor set satisfying the law with $\tau=4$.
-The constructions are formalized in Lean~4.
+denominators. Examples include $6$, $8$ and $18$. With denominators
+$A^{d^j}$ for integers $A,d\ge2$, the full image of the prefix rule is
+algebraically independent and the three exponents are $d$, $d^2$ and
+$+\infty$. Lean~4 verifies these results, including universality
+for the output of the bit algorithm.
 \par\smallskip
 {\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11J82, 11J85, 28A80.
 \par\noindent\textit{Keywords.} Irrationality exponent, algebraic independence, Cantor sets.\par}
@@ -115,11 +116,12 @@ for $\tau>2$, a third exponent of our choice. The coefficients alone
 decide which occurs, in every arity. Moreover, Proposition~\ref{ai}
 and Theorems~\ref{six} and~\ref{orbit} prove independence for the entire
 images of their respective constructions, almost surely in the first case.
-Section~\ref{integersec} gives a different example at $\tau=4$.
-A calculation for series with coefficients in any finite rational
-alphabet (Lemma~\ref{double}) gives the exponent law on the full image.
-The recurrent sign vectors also give algebraic independence on this
-image by the integer-base criterion of \cite{F}.
+Section~\ref{integersec} uses the same sign rule at integer bases.
+With denominators $A^{d^j}$ the exponents of $x$, $x+y$ and $x-y$
+for distinct points are respectively $d$, $d^2$ and $+\infty$.
+Thus $d=2$ gives \eqref{law} with $\tau=4$. Each coordinate uses
+every exponent $d^j$. The integer-base criterion of \cite{F} detects
+independence from the recurring sign vectors on this common support.
 
 \paragraph{Points and sums.}
 Bugeaud \cite[Theorem~2]{B} constructs uncountably many points of each
@@ -199,13 +201,18 @@ bijective listing of the nonempty binary words, the image in
 satisfying \eqref{law}.
 \end{theorem}
 
-The exceptional sets in this statement might, in principle, contain
-every computable sequence. We give a single sequence that avoids
-the relevant obstructions.
+To select one sequence, fix the test enumeration of
+Section~\ref{algorithm}. For a word $w$ of length $n$ let $Q_n(w,x)$
+be the total score of its child $wx$, including the tests admitted
+through stage $n$.
 
 \begin{theorem}\label{effective}
-There is a computable sequence $(b_j)$ with the simultaneous property
-of Theorem~\ref{universal}.
+There is a unique sequence $(b_j)_{j\ge1}$ satisfying
+\[
+ b_{n+1}=1\quad\Longleftrightarrow\quad
+ Q_n(b_1\cdots b_n,1)<Q_n(b_1\cdots b_n,0)\qquad(n\ge0).
+\]
+This sequence has the simultaneous property of Theorem~\ref{universal}.
 \end{theorem}
 
 The parameters and the listing may be chosen after seeing the bits.
@@ -213,8 +220,9 @@ The resulting set can depend on these choices. We prove
 Theorem~\ref{universal} in Sections~\ref{indsec}--\ref{approx}, obtaining
 Theorem~\ref{main} as a consequence. Section~\ref{algorithm} turns the
 finite counts into an algorithm proving Theorem~\ref{effective}.
-The computability assertion concerns the common bits. It requires no
-algorithm for evaluating an arbitrary real parameter $\tau$.
+Starting with the empty word, $j$ applications of the rule give
+the first $j$ bits. The scores use no input from $\tau$, $n_1$ or the
+listing of words in \eqref{random}.
 We count prefixes admitting any witnessing pattern before passing to
 almost sure statements. If the resulting probabilities are summable,
 the probability of any failure beyond a given stage is at most the
@@ -480,6 +488,9 @@ integer $d\ge0$, together with a residue $\delta\in\{0,1,2,3\}$.
 Each family must appear with every residue. The tests must be computable. We will obtain eventual avoidance for
 each fixed family of mass $O(d^5 2^{-d})$ as $d\to\infty$.
 Other computable tests may be included without this bound.
+For definiteness we use the numbering in \code{Random.Greedy.tests}:
+a code decodes into a residue and test data, with an invalid code
+assigned to the blank test of residue zero.
 At stage $n$, after $n$ bits, consider codes $0,\ldots,n$, each at
 $d=4n+\delta$. Admit a test only if its mass is at most $2^{-3n-1}$.
 Keep all tests admitted so far, counting repeats. Choose the child with
@@ -529,8 +540,9 @@ most one forbidden word. Thus its mass is bounded by
 $2^{rJ+l+L-k-L}=2^{l-J}$.
 
 \begin{proof}[Proof of Theorem~\ref{effective}]
-Use the sequence produced by the preceding algorithm. Each stage
-uses finite enumeration and rational comparisons. Suppose that a
+The score comparison extends each finite word by exactly one bit.
+Induction gives compatible prefixes of every length and proves uniqueness.
+For the resulting sequence suppose that a
 nonzero rational polynomial vanishes at $x=U\one+y$ for some
 admissible parameters and distinct paths. By the first family and
 Proposition~\ref{ai}, $P(y)\ne0$. As in Section~\ref{indsec}, choose
@@ -777,7 +789,7 @@ the shift, and $3^{-m}$ shifts to $1$ in $m$ steps through increasing
 values. These give the stated examples.
 \end{proof}
 
-\section{Integer bases and the exponent four}\label{integersec}
+\section{Integer bases and geometric exponents}\label{integersec}
 Let $A\ge2$ be an integer. Each denominator now divides the next.
 Keep the signs $\epsilon_j$ from Section~\ref{floorsec}. For any integer $d\ge2$ put
 \[
@@ -786,8 +798,8 @@ Keep the signs $\epsilon_j$ from Section~\ref{floorsec}. For any integer $d\ge2$
 
 \begin{theorem}\label{integer}
 For every integer $d\ge2$ the entire image is an algebraically
-independent Cantor set. For $d=2,3$, on distinct
-paths and for $c\in\Q^r\setminus\{0\}$ put $S=\sum_i c_i$. Then
+independent Cantor set. Let $\omega_1,\ldots,\omega_r$ be distinct
+paths and let $c\in\Q^r\setminus\{0\}$. Put $S=\sum_i c_i$. Then
 \[
  \mu\biggl(\sum_i c_i X_{\omega_i}^{(d)}\biggr)
  =\begin{cases}
@@ -799,14 +811,17 @@ paths and for $c\in\Q^r\setminus\{0\}$ put $S=\sum_i c_i$. Then
 In particular the full image for $d=2$ satisfies \eqref{law} with $\tau=4$.
 \end{theorem}
 
-Zhang's result \cite[Theorem~1, (1.2)]{Z} gives the exponent formula
-directly. On the retained indices $j_\ell$ take $u_\ell=d^{j_\ell}$
-and $\lambda_\ell=a(j_\ell)$. The ratios are at least two and the nonzero
-coefficients have bounded height. The upper limit of
-$d^{j_{\ell+1}-j_\ell}$ gives the three cases by the support analysis
-in Proposition~\ref{growth}. We give an elementary proof as well.
-For $d=2$ its upper bound uses a property of Hankel matrices that is
-independent of the choice of signs.
+For all $d\ge2$, Zhang \cite[Theorem~1, (1.2)]{Z} gives the
+exponent on the retained indices $j_\ell$ as
+$\limsup_\ell d^{j_{\ell+1}-j_\ell}$. Indeed, $u_\ell=d^{j_\ell}$
+satisfies $u_{\ell+1}/u_\ell\ge2$ and the nonzero coefficients
+$a(j_\ell)$ have bounded height. The three cases follow from the
+support analysis in Proposition~\ref{growth}.
+
+For the formalization we give elementary proofs in the cases needed
+here. At $d=2$ we use Hankel matrices. For $d\ge3$ the separation of
+distinct rationals suffices, once we control cancellation in the
+partial sums.
 
 \begin{lemma}\label{double}
 Let $a(j)$ take values in a finite subset of $\Q$, with infinite support
@@ -843,7 +858,8 @@ $P(X)=\sum_{i<D}p_iX^i$ such that the first nonzero row
 $h_t=\sum_{i<D}p_i f_{t+i}$ satisfies $t\ge m-1$ and $D+t\le vm$.
 
 If every late coefficient is nonzero, take $D=m$ and annihilate the first $m-1$
-rows. The leading $m$ by $m$ Hankel matrix is nonsingular. Indeed,
+rows. The leading $m$ by $m$ Hankel matrix is nonsingular
+\cite[Lemma~2.1]{Zbinary}. To see this directly,
 let $L$ be the least power of two at least $m$. For $m>1$, each row
 $i\ge L/2$ has just one nonzero entry, in column $L-1-i$ (indices
 start at zero). The same holds for columns $i\ge L/2$. Expansion along
@@ -867,14 +883,55 @@ As $XP(X)p/q$ lies in $q^{-1}\Z$, it follows that
 Letting $M$ grow proves both upper bounds.
 \end{proof}
 
+\begin{lemma}\label{higher}
+Let $A\ge2$ and $d\ge3$ be integers. Suppose $a(j)$ takes values
+in a finite subset of $\Q$ and has infinite support
+$j_1<j_2<\cdots$. Then
+\[
+ \mu\biggl(\sum_{j\ge1}a(j)A^{-d^j}\biggr)
+ =\limsup_{\ell\to\infty}d^{j_{\ell+1}-j_\ell}.
+\]
+\end{lemma}
+\begin{proof}
+We extend the cubic calculation in \cite[\S1]{F}. Clear the
+coefficient denominators and write $Q_n=A^{d^n}$. Denote the sum
+by $x$ and its truncation through $n$ by $s_n$. If $k$ is the next
+retained index after $n$, then for all large $n$
+\[
+  (2Q_k)^{-1}\le |x-s_n|\le C/Q_k .
+\]
+Indeed, the first omitted term has size at least $1/Q_k$ and the
+remaining terms contribute $O(1/Q_k^d)$. Take $C\ge1$ also bounding
+the absolute values of the coefficients. Since $Q_n s_n$ is integral,
+taking $n=j_\ell$ gives the lower bound as in Lemma~\ref{double}.
+
+Let $v$ denote the upper limit. We may suppose $v<\infty$.
+Fix $r>v\ge d$. For a large denominator $q$ take the least $n$
+with $Q_n^{d-1}\ge2Cq$. Then
+$Q_n<(2Cq)^{d/(d-1)}\le(2Cq)^2$. If $p/q\ne s_n$, then
+\[
+ |x-p/q|\ge (qQ_n)^{-1}-C/Q_n^d
+          \ge (2qQ_n)^{-1}\gg q^{-3}.
+\]
+If $p/q=s_n$, let $j\le n$ be the last retained index and put
+$R=Q_{j-1}$. With $z=a(j)\ne0$ we have
+$pR^d=q(uR^{d-1}+z)$ for some integer $u$.
+Multiplication by $z-uR^{d-1}$ gives $R^d\mid qz^2$ since
+$2(d-1)\ge d$. Hence $Q_j\le C^2q$. As $q\to\infty$ also $j\to\infty$. The next retained
+index $k$ therefore satisfies $Q_k\le Q_j^r$ eventually. It follows
+that $|x-p/q|\ge (2Q_k)^{-1}\gg_r q^{-r}$. This proves the upper
+bound by letting $r$ decrease to $v$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{integer}]
 By Proposition~\ref{growth} and its proof, $a(j)=\sum_i c_i\epsilon_j(\omega_i)$
 has infinite support. Its consecutive gaps tend to infinity when $S=0$.
 For $S\ne0$ there are infinitely many zeros, eventually isolated, if
 some $2c_i=S$, and only finitely many zeros otherwise. Since $a(j)$
 takes only finitely many rational values, Lemma~\ref{double} gives
-the formula for $d=2$. For $d=3$ the elementary integer-base calculation
-of \cite[\S1]{F} gives $\limsup_\ell 3^{j_{\ell+1}-j_\ell}$, as required.
+the formula for $d=2$. For $d\ge3$ Lemma~\ref{higher} gives the
+same trichotomy, since the upper limit of the gaps is respectively
+$+\infty$, two or one.
 
 For every $d\ge2$ the same infinite-support argument shows that
 no nonzero rational linear form annihilates all sufficiently late
@@ -888,34 +945,43 @@ space makes it a homeomorphism onto the full image.
 
 
 \section{Scope of the formal verification}
-For Proposition~\ref{zero}, the theorem
-\code{CantorSpectrum.dimension\_zero\_of\_differences} applies to arbitrary
-sets of real numbers. The formalization also proves Proposition~\ref{growth} and
-Theorems~\ref{explicit}--\ref{orbit} unconditionally. In particular,
-\code{CantorSpectrum.explicit\_six} takes only a nonintegral rational
-base $A>1$ and a listing. The corollary \code{spectrum\_six} asserts
-existence without parameters. Its proof chooses $A=3/2$.
-For Theorem~\ref{integer}, the Lean proof uses the elementary
-integer-base formula from \cite{F} for $d=3$, the Hankel argument
-for $d=2$, and the integer-base independence criterion of \cite{F}
-for every $d\ge2$.
-
-For every real $\tau\ge2$, \code{spectrum\_exists} proves
-Theorem~\ref{main} without additional hypotheses.
-The stronger \code{Random.ae\_universal} proves
-Theorem~\ref{universal}. One sample works for all admissible
-parameters and listings simultaneously. The proof combines the independence of
-Proposition~\ref{ai} with the summable estimates from Section~\ref{approx}.
-It takes the exceptional set over all path tuples before estimating
-its probability. Only countably many tests enter the final intersection.
-
-The table uses the namespace \code{CantorSpectrum}. Its predicate
+The declarations in the table belong to \code{CantorSpectrum}. Its predicate
 \code{Spectrum} combines the Cantor property, algebraic independence
 over $\A$ and \eqref{law}. The lemma \code{exponent\_eq} identifies
 the reduced-fraction exponent with the supremum defined using
-mathlib's \code{LiouvilleWith}. The statement of Theorem~\ref{main}
-in \code{SpectrumReview/Challenge.lean} expands all three properties
-using only mathlib definitions.
+mathlib's \code{LiouvilleWith}. The files
+\code{SpectrumReview/Challenge.lean} and \code{adelic/SixReview/Challenge.lean}
+state results with only mathlib definitions. The first includes
+Theorems~\ref{main} and~\ref{integer} and the second gives
+Theorem~\ref{six}. The corresponding \code{Solution.lean} files
+derive the statements from the library.
+
+Proposition~\ref{zero} corresponds to \code{dimension\_zero\_of\_differences}.
+For Theorem~\ref{universal}, \code{Random.ae\_universal} quantifies
+over $\tau$, $n_1$ and the listing inside the almost-sure conclusion.
+The sequence of Theorem~\ref{effective} starts at index zero in Lean.
+In \code{Random.FiniteBits}, \code{word} constructs a word of length
+$n$ and \code{compatible} identifies its shorter prefixes.
+The theorem \code{output\_eq} identifies the last bit at stage $n+1$
+with \code{Random.universalBits} applied to $n$.
+The first two bits are evaluated in \code{checks/UniversalBits.lean}.
+
+The proofs of Theorems~\ref{six} and~\ref{orbit} use the floor
+estimates of \cite{F}. In Theorem~\ref{integer} we use its
+independence criterion for all $d\ge2$ and prove the exponent
+formulas directly.
+
+\paragraph{Versions.}
+The \href{https://github.com/ixixi/cantor-irrationality-spectrum/tree/paper-20261224-rc1}{accompanying Lean sources} have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
+the \href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284}{reciprocal floor series library at \code{e92639a}}.
+For Theorems~\ref{six} and~\ref{orbit} the \code{adelic} build uses Lean 4.35.0-rc3,
+mathlib \code{5e0c4e5} and
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284/adelic}{the library's \code{adelic} package at \code{e92639a}}.
+In \code{ExplicitSix.lean} the proof applies
+\code{explicit\_of\_finite\_estimates} to the two estimates
+\code{separation\_rat} and \code{prefix\_estimate\_rat} from
+\code{FloorAdelic}. The proof in \code{OrbitSpectrum.lean} uses
+\code{Follows.growth\_eq} from the same library.
 
 \begin{center}
 \small
@@ -935,8 +1001,10 @@ Section~\ref{approx}, upper bounds &
 \code{Random.prefix\_estimate}, \code{Random.fair\_summable}\\
 Theorems~\ref{main} and~\ref{universal} &
 \code{spectrum\_exists}, \code{Random.ae\_universal}\\
-Theorem~\ref{effective} & \code{Random.universalBits},\newline
-\code{Random.computable\_universal}\\
+Section~\ref{algorithm}, rational scores &
+\code{Random.Greedy.tests}, \code{Random.FiniteBits.score}\\
+Theorem~\ref{effective}, recursion and universality &
+\code{Random.FiniteBits.rule\_iff}, \code{unique\_universal}\\
 Proposition~\ref{growth} &
 \code{growth\_eq\_subsequence}, \code{subsequence\_trichotomy}\\
 Theorem~\ref{explicit} &
@@ -948,28 +1016,11 @@ Theorem~\ref{orbit} & \code{Orbit.explicit}, \code{Orbit.attainable},
 \code{Orbit.eight}, \code{Orbit.powers}\\
 Lemma~\ref{double} &
 \code{DoublePower.full}, \code{DoublePower.isolated}, \code{DoublePower.sparse}\\
+Lemma~\ref{higher} & \code{PowerGap.exact\_formula}\\
 Theorem~\ref{integer} &
-\code{integer\_linear}, \code{DoublePower.linear},\\
-& \code{integer\_image}, \code{DoublePower.spectrum}\\ \hline
+\code{integer\_path\_gap}, \code{integer\_spectrum}, \code{DoublePower.spectrum}\\ \hline
 \end{tabular}
 \end{center}
-
-\paragraph{Versions.}
-The accompanying Lean sources have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
-the \href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284}{reciprocal floor series library at \code{e92639a}}.
-For Theorems~\ref{six} and~\ref{orbit} the \code{adelic} build uses Lean 4.35.0-rc3,
-mathlib \code{5e0c4e5} and
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/e92639a18301e5cc5f37c4877d3170fa5c32f284/adelic}{the library's \code{adelic} package at \code{e92639a}}.
-In \code{ExplicitSix.lean} the proof applies
-\code{explicit\_of\_finite\_estimates} to the two estimates
-\code{separation\_rat} and \code{prefix\_estimate\_rat} from
-\code{FloorAdelic}. The proof in \code{OrbitSpectrum.lean} uses
-\code{Follows.growth\_eq} from the same library.
-
-For Theorem~\ref{effective}, \code{Random.universalBits} is an
-executable Lean definition. The proof verifies the simultaneous
-conclusion for its output. Exhaustive enumeration is used at each
-stage, with no claim of a practical running time.
 
 \paragraph{Use of AI.}
 OpenAI Codex drafted the English manuscript, developed the Lean proofs,
@@ -998,13 +1049,17 @@ the proofs of Theorems~\ref{orbit} and~\ref{integer}.
 \href{https://doi.org/10.4064/fm-61-2-165-169}{Algebraic independence and measure},
 \emph{Fund. Math.} \textbf{61} (1967), 165--169.
 \bibitem{F} Y. Odagiri,
-\href{https://github.com/ixixi/reciprocal-floor-series/blob/83f180843efc54b03791902a76a34597a27e0f47/paper/preprint.pdf}
+\href{https://github.com/ixixi/reciprocal-floor-series/blob/paper-20261224-rc1/paper/preprint.pdf}
 {Irrationality exponents and algebraic independence of reciprocal floor series},
-preprint (2026), revision \code{83f1808}.
+preprint (2026), \code{paper-20261224-rc1}.
 \bibitem{S} J. Schleischitz,
 Metric results on sumsets and Cartesian products of classes of Diophantine sets,
 \emph{Results Math.} \textbf{78} (2023), no.~6, Paper No.~215.
 Numbering from \href{https://arxiv.org/abs/2002.08228v5}{arXiv:2002.08228v5}.
+\bibitem{Zbinary} R. Zhang,
+\href{https://ryzfsu.github.io/html/binary-lacunary-irrationality-exponent/}
+{The irrationality exponent of small-height binary lacunary series is $2$},
+preprint (2026). \href{https://doi.org/10.5281/zenodo.24040635}{doi:10.5281/zenodo.24040635}.
 \bibitem{Z} R. Zhang,
 \href{https://ryzfsu.github.io/html/small-height-lacunary-irrationality-exponent/}
 {The irrationality exponent of small-height lacunary series}, preprint (2026).

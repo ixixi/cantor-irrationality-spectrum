@@ -101,3 +101,21 @@ set_option pp.funBinderTypes true
 
 #check CantorSpectrum.integer_image
 #print axioms CantorSpectrum.integer_image
+
+#check CantorSpectrum.PowerGap.exact_formula
+#print axioms CantorSpectrum.PowerGap.exact_formula
+#check CantorSpectrum.integer_path_gap
+#print axioms CantorSpectrum.integer_path_gap
+#check CantorSpectrum.integer_spectrum
+#print axioms CantorSpectrum.integer_spectrum
+
+-- A composite base and a ratio above three.
+example (e : Listing) (x y : Set.range (integerPath 6 5 e)) (h : x ≠ y) :
+    exponent ((x:ℝ) + y) = 25 := by
+  have hi : Function.Injective ![x,y] := by
+    intro i j hij
+    fin_cases i <;> fin_cases j <;> simp_all [Ne.symm h]
+  have hp := (integer_spectrum (b:=6) (d:=5) (by decide) (by decide) e).2.2 ![x,y] hi ![1,1]
+    (by intro h; simpa using congrFun h 0)
+  norm_num [integerPrediction, Fin.sum_univ_two, Fin.exists_fin_two] at hp
+  exact hp

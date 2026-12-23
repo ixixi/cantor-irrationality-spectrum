@@ -23,9 +23,9 @@ CantorSpectrum.spectrum_exists {τ : ℝ} (hτ : 2 ≤ τ) :
 
 The stronger [`Random.ae_universal`](CantorSpectrum/Universal.lean) allows the parameters to be chosen **after** sampling the bits. With probability one, the same bit sequence works for every real $\tau\ge2$, every integer $n_1>\tau+2$ and every bijective listing of nonempty binary words. The resulting Cantor set can depend on these choices. For each such set the law holds for all arities, tuples and coefficients simultaneously. Use the [elementary build](#elementary-build-from-the-repository-root) to check these proofs.
 
-## A computable choice of the common bits
+## A recursion on finite words
 
-[Computable](CantorSpectrum/Computable.lean) defines a single sequence, `Random.universalBits`, by finite rational operations. The theorem `Random.computable_universal` verifies the simultaneous conclusion for every parameter and listing. In [Greedy](CantorSpectrum/Greedy.lean) the next bit minimizes the sum of conditional probabilities of admitted finite tests. These test for blank blocks, [rational approximants](CantorSpectrum/CutScreens.lean) and [isolated approximate polynomial roots](CantorSpectrum/RootScreens.lean). [RootDetection](CantorSpectrum/RootDetection.lean) proves that a genuine relation would be detected. The definition is executable but enumerates very large finite sets. The common sequence is independent of the real input, which need not be computable.
+[FiniteBits](CantorSpectrum/FiniteBits.lean) constructs the word of length n from the empty word by comparing two rational scores at each step. `Random.FiniteBits.rule_iff` characterizes the unique path satisfying this recursion. `unique_universal` proves that it works for every admissible exponent, initial index and listing simultaneously. [The checks](checks/FiniteBits.lean) include both the recurrence and the agreement of its output with [`Random.universalBits`](CantorSpectrum/Computable.lean). In [Greedy](CantorSpectrum/Greedy.lean) the next bit minimizes the sum of conditional probabilities of admitted finite tests. These test for blank blocks, [rational approximants](CantorSpectrum/CutScreens.lean) and [isolated approximate polynomial roots](CantorSpectrum/RootScreens.lean). [RootDetection](CantorSpectrum/RootDetection.lean) proves that a genuine relation would be detected. The definition is executable but enumerates very large finite sets. [The first two bits](checks/UniversalBits.lean) are evaluated by Lean. The theorem is stated by the finite score recurrence. It does not use a Turing machine encoding. No computation with the real input is needed to generate the common bits.
 
 ## Deterministic constructions
 
@@ -70,7 +70,7 @@ The elementary build uses [reciprocal-floor-series at e92639a](https://github.co
 
 ## Integer bases
 
-For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$. For **every integer** $d\ge2$, `integer_image` in [IntegerCase](CantorSpectrum/IntegerCase.lean) proves that the entire image is an algebraically independent Cantor set. For $d=2,3$ Theorem 7.1 gives exponents $\infty,d^2,d$ in the three cases of the law. In particular `DoublePower.spectrum` gives $\tau=4$ on the entire image for $d=2$.
+For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$. For **every integer** $d\ge2$, `integer_spectrum` in [IntegerCase](CantorSpectrum/IntegerCase.lean) proves that the entire image is an algebraically independent Cantor set with exponents $\infty,d^2,d$ in the three cases of the law. In particular `DoublePower.spectrum` gives $\tau=4$ on the entire image for $d=2$.
 
 [Lemma 7.2](CantorSpectrum/IntegerCase.lean) applies to any sequence $a(j)$ in a finite rational alphabet with infinite support. The exponent of $\sum_{j\ge1} a(j) A^{-2^j}$ is
 
@@ -78,7 +78,7 @@ For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$. Fo
 - $4$ when infinitely many coefficients vanish and the zeros are eventually isolated (`DoublePower.isolated`).
 - $\infty$ when the gaps between consecutive nonzero coefficients tend to infinity (`DoublePower.sparse`).
 
-The two finite upper bounds use Hankel matrices supported on powers of two. The proof for $d=3$ uses the exact integer-base formula from the companion library. Both proofs work for every listing. [The integer-base audit](checks/IntegerCase.lean) checks 18 declarations. Their only axioms are `propext`, `Classical.choice` and `Quot.sound`. A separate con-ron replay accepted 31,657 declarations including dependencies.
+The two finite upper bounds use Hankel matrices supported on powers of two. For every $d\ge3$, [`PowerGap.exact_formula`](CantorSpectrum/PowerGap.lean) gives $\limsup_k d^{j_{k+1}-j_k}$ for any finite rational alphabet with infinitely many nonzero terms at positions $j_k$. The proof extends the companion library's argument at $d=3$ by comparing the final nonzero letter with the denominator of a partial sum. The signed construction satisfies the gap formula for all $d\ge2$ by `integer_path_gap`.
 
 For any set of real numbers in which all differences of distinct points have infinite irrationality exponent, [Proposition 1.2](CantorSpectrum/DimensionZero.lean) proves Hausdorff dimension zero. In particular this holds for every set realizing the law.
 
@@ -117,18 +117,18 @@ From the repository root run
 cd adelic
 lake resolve-deps
 lake exe cache get
-lake build
+lake build ExplicitSix SixReview.Challenge SixReview.Solution
 lake env lean Verify.lean
 ```
 
-This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of six declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of seven declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
 
 With `leanexport` and `con-ron` installed, replay the proofs from `adelic/` with
 
 ```bash
 out=$(mktemp)
 mapfile -t names < <(awk '/^#print axioms/ {print $3}' Verify.lean)
-lake env leanexport ExplicitSix -- "${names[@]}" > "$out"
+lake env leanexport SixReview.Solution -- "${names[@]}" > "$out"
 lake env con-ron --jobs=6 "$out"
 rm "$out"
 ```
@@ -142,20 +142,25 @@ lake resolve-deps
 lake exe cache get
 lake build
 lake env lean checks/Cases.lean
+lake env lean checks/UniversalBits.lean
+lake env lean -DwarningAsError=true checks/FiniteBits.lean
 lake env lean -DwarningAsError=true checks/IntegerCase.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. The 89 declarations in this audit and 20 in [the integer-base checks](checks/IntegerCase.lean) use only the standard axioms.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. The 89 declarations in this audit and 23 in [the integer-base checks](checks/IntegerCase.lean) use only the standard axioms.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
 ```bash
 lake build SpectrumReview.Challenge SpectrumReview.Solution
+lake env lean checks/Certificates.lean
 lake comparator
 ```
 
-The [standalone challenge](SpectrumReview/Challenge.lean) includes both the existence and complete exponent law for every real parameter and the prefix-ratio calculation. Only these statement templates have proof placeholders. The [solution](SpectrumReview/Solution.lean) imports the proofs independently.
+The [standalone challenge](SpectrumReview/Challenge.lean) states the complete existence law for every real parameter, the prefix-ratio calculation and the explicit integer-base image for every integer ratio, including four at $d=2$. The [solution](SpectrumReview/Solution.lean) imports the proofs independently.
+
+The [second challenge](adelic/SixReview/Challenge.lean) gives the explicit image at six for every nonintegral rational base greater than one. Its [solution](adelic/SixReview/Solution.lean) uses the combined build. Run `lake comparator` separately from `adelic/` after building those modules. Each challenge uses only mathlib, and only the statement templates contain proof placeholders.
 
 ## Use of AI
 

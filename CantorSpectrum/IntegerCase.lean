@@ -2,11 +2,12 @@ module
 
 public import CantorSpectrum.FloorLower
 public import CantorSpectrum.Subsequence
+public import CantorSpectrum.PowerGap
 public import ReciprocalFloorSeries.IntegerExact
 public import ReciprocalFloorSeries.IntegerIndependent
 import ReciprocalFloorSeries.Stability
 
-/-! The integer-base comparison in Section 6. The signs and the reduced-fraction
+/-! The integer-base comparison in the integer-base section. The signs and the reduced-fraction
 definition of the exponent are those of the Cantor construction itself. -/
 @[expose] public section
 noncomputable section
@@ -921,11 +922,11 @@ theorem cantor (hb : 1 < b) (e : Listing) :
 /-- The retained indices are independent of the chosen integer base and of d.
 A finite limsup for powers of three bounds the gaps eventually, and this bound
 must recur infinitely often. -/
-private theorem rebase {u : ℕ → ℕ} {g : ℕ}
+private theorem rebase {d : ℕ} (hd : 1 < d) {u : ℕ → ℕ} {g : ℕ}
     (h : limsup (fun k ↦ ENNReal.ofReal ((3:ℝ)^u k)) atTop =
       ENNReal.ofReal ((3:ℝ)^(g+1))) :
-    limsup (fun k ↦ ENNReal.ofReal ((2:ℝ)^u k)) atTop =
-      ENNReal.ofReal ((2:ℝ)^(g+1)) := by
+    limsup (fun k ↦ ENNReal.ofReal ((d:ℝ)^u k)) atTop =
+      ENNReal.ofReal ((d:ℝ)^(g+1)) := by
   apply le_antisymm
   · have ht := h.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity :
       0 < (3:ℝ)^(g+2))).mpr (pow_lt_pow_right₀ (by norm_num) (by omega)))
@@ -934,7 +935,7 @@ private theorem rebase {u : ℕ → ℕ} {g : ℕ}
     have hg : u k < g+2 :=
       (pow_lt_pow_iff_right₀ (by norm_num : (1:ℝ) < 3)).mp
         ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp hk)
-    exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ (by norm_num) (by omega))
+    exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ (by exact_mod_cast hd.le : (1:ℝ) ≤ d) (by omega))
   · have ht : ENNReal.ofReal ((3:ℝ)^g) < _ := lt_of_lt_of_eq
       ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < (3:ℝ)^(g+1))).mpr
         (pow_lt_pow_right₀ (by norm_num) (by omega))) h.symm
@@ -944,14 +945,14 @@ private theorem rebase {u : ℕ → ℕ} {g : ℕ}
     have hg : g < u k :=
       (pow_lt_pow_iff_right₀ (by norm_num : (1:ℝ) < 3)).mp
         ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp hk)
-    exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ (by norm_num) (by omega))
+    exact ENNReal.ofReal_le_ofReal (pow_le_pow_right₀ (by exact_mod_cast hd.le : (1:ℝ) ≤ d) (by omega))
 
-private theorem rebase_top {u : ℕ → ℕ}
+private theorem rebase_top {d : ℕ} (hd : 1 < d) {u : ℕ → ℕ}
     (h : limsup (fun k ↦ ENNReal.ofReal ((3:ℝ)^u k)) atTop = ∞) :
-    limsup (fun k ↦ ENNReal.ofReal ((2:ℝ)^u k)) atTop = ∞ := by
+    limsup (fun k ↦ ENNReal.ofReal ((d:ℝ)^u k)) atTop = ∞ := by
   by_contra hx
   obtain ⟨s,_,hs,_⟩ := ENNReal.lt_iff_exists_real_btwn.mp (lt_top_iff_ne_top.mpr hx)
-  obtain ⟨g,hg⟩ := pow_unbounded_of_one_lt s (by norm_num : (1:ℝ) < 2)
+  obtain ⟨g,hg⟩ := pow_unbounded_of_one_lt s (by exact_mod_cast hd : (1:ℝ) < d)
   apply hs.not_ge
   refine le_limsup_of_frequently_le ?_
   have ht := (ENNReal.ofReal_lt_top (r:=(3:ℝ)^g)).trans_eq h.symm
@@ -959,35 +960,43 @@ private theorem rebase_top {u : ℕ → ℕ}
   intro k hk
   have he : g < u k := (pow_lt_pow_iff_right₀ (by norm_num : (1:ℝ) < 3)).mp
     ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp hk)
-  exact ENNReal.ofReal_le_ofReal (hg.le.trans (pow_le_pow_right₀ (by norm_num) he.le))
+  exact ENNReal.ofReal_le_ofReal (hg.le.trans (pow_le_pow_right₀ (by exact_mod_cast hd.le : (1:ℝ) ≤ d) he.le))
 
-/-- The limsup formula at d = 2 for the coefficients in Section 6. -/
-theorem gap_formula (hb : 1 < b) (e : Listing) (hx : Function.Injective x)
-    (hc : c ≠ 0) :
-    exponent (∑ i, (c i:ℝ) * point b e (x i)) =
-      limsup (fun k ↦ ENNReal.ofReal ((2:ℝ)^
-        (retained (coeff e x c) (k+1) - retained (coeff e x c) k))) atTop := by
+
+private theorem gap_limsup {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing)
+    (hx : Function.Injective x) (hc : c ≠ 0) :
+    limsup (fun k ↦ ENNReal.ofReal ((d:ℝ)^
+      (retained (coeff e x c) (k+1) - retained (coeff e x c) k))) atTop =
+      integerPrediction d c := by
   let u := fun k ↦ retained (coeff e x c) (k+1) - retained (coeff e x c) k
   have h := (integer_gap_formula hb e hx hc).symm.trans (integer_linear hb e hx hc).2
-  rw [(linear hb e hx hc).2]
-  unfold prediction
-  unfold integerPrediction at h
-  symm
+  unfold integerPrediction at h ⊢
   split
   next hs =>
     rw [ite_eq_left hs] at h
-    exact rebase_top (u:=u) h
+    exact rebase_top hd (u:=u) h
   next hs =>
     rw [ite_eq_right hs] at h
     split
     next hj =>
       rw [ite_eq_left hj] at h
-      have he := rebase (u:=u) (g:=1) (h.trans (by norm_num))
-      exact he.trans (by norm_num)
+      have he := rebase hd (u:=u) (g:=1) (h.trans (by norm_num))
+      exact he.trans (by norm_num [ENNReal.ofReal_pow (Nat.cast_nonneg d : (0:ℝ) ≤ d)])
     next hj =>
       rw [ite_eq_right hj] at h
-      have he := rebase (u:=u) (g:=0) (h.trans (by norm_num))
+      have he := rebase hd (u:=u) (g:=0) (h.trans (by norm_num))
       exact he.trans (by norm_num)
+
+/-- The limsup formula at d = 2 for the coefficients in the integer-base section. -/
+theorem gap_formula (hb : 1 < b) (e : Listing) (hx : Function.Injective x)
+    (hc : c ≠ 0) :
+    exponent (∑ i, (c i:ℝ) * point b e (x i)) =
+      limsup (fun k ↦ ENNReal.ofReal ((2:ℝ)^
+        (retained (coeff e x c) (k+1) - retained (coeff e x c) k))) atTop := by
+  rw [(linear hb e hx hc).2]
+  have he := gap_limsup (d:=2) hb (by decide) e hx hc
+  norm_num [prediction,integerPrediction] at he ⊢
+  exact he.symm
 
 end DoublePower
 
@@ -1065,5 +1074,67 @@ theorem integer_image {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing) :
     fun y => congrArg Subtype.val (f.apply_symm_apply y)
   refine ⟨⟨(hf.isClosedEmbedding hinj).isEmbedding.toHomeomorph⟩,?_⟩
   simpa only [Function.comp_def,hval] using hi.comp f.symm f.symm.injective
+
+
+/-- At any integer ratio, the limsup formula holds for every signed
+combination specified by the construction. The case d = 2 uses Hankel rows. -/
+theorem integer_path_gap {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing)
+    (hx : Function.Injective x) (hc : c ≠ 0) :
+    exponent (∑ i, (c i:ℝ) * integerPath b d e (x i)) =
+      limsup (fun k ↦ ENNReal.ofReal ((d:ℝ)^
+        (retained (coeff e x c) (k+1) - retained (coeff e x c) k))) atTop := by
+  by_cases h : d = 2
+  · subst d
+    have he : integerPath b 2 e = DoublePower.point b e := by
+      funext w
+      simp [integerPath, DoublePower.point, DoublePower.value, DoublePower.stage]
+    rw [he]
+    exact DoublePower.gap_formula hb e hx hc
+  have hgap := PowerGap.exact_formula (show 3 ≤ d by omega) hb (finite_letters e x c)
+    (coeff_frequent e hx hc)
+  rw [← hgap]
+  let F := fun (i : Fin r) (n : ℕ) ↦
+    (c i : ℝ) * ((sign (Flip e n (x i)) : ℝ) / (b:ℝ)^(d^(n+1) : ℕ))
+  have hf : ∀ i ∈ univ, Summable (F i) := by
+    intro i _
+    apply Summable.mul_left
+    apply Summable.of_norm
+    refine (PowerGap.summable hd (show (1:ℝ) < b by exact_mod_cast hb)).congr ?_
+    intro n
+    unfold sign
+    split <;> simp
+  apply congrArg exponent
+  symm
+  calc
+    _ = ∑' n, ∑ i, F i n := by
+      apply tsum_congr
+      intro n
+      rw [coeff, signed, Rat.cast_sum, div_eq_mul_inv, sum_mul]
+      apply sum_congr rfl
+      intro i _
+      unfold F row sign
+      split <;> simp_all only [Rat.cast_neg, Rat.cast_one, neg_mul, one_mul, mul_neg,
+        div_eq_mul_inv]
+    _ = _ := by rw [Summable.tsum_finsetSum hf]; simp only [F, tsum_mul_left, integerPath]
+
+/-- Simultaneous trichotomy on the whole image for every integer base and ratio. -/
+theorem integer_spectrum {d : ℕ} (hb : 1 < b) (hd : 1 < d) (e : Listing) :
+    let K := Set.range (integerPath b d e)
+    Nonempty (Path ≃ₜ K) ∧
+    AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun x : K => ((x : ℝ) : ℂ)) ∧
+    ∀ {r : ℕ} (x : Fin r → K), Function.Injective x →
+      ∀ c : Fin r → ℚ, c ≠ 0 →
+        exponent (∑ i, (c i : ℝ) * (x i : ℝ)) = integerPrediction d c := by
+  obtain ⟨hK,hI⟩ := integer_image hb hd e
+  have hinj : Function.Injective (integerPath b d e) := fun _ _ he =>
+    (integer_independent hb hd e).injective (congrArg Complex.ofReal he)
+  let f := Equiv.ofInjective (integerPath b d e) hinj
+  have hval : ∀ y : Set.range (integerPath b d e), integerPath b d e (f.symm y) = y.val :=
+    fun y => congrArg Subtype.val (f.apply_symm_apply y)
+  refine ⟨hK,hI,?_⟩
+  intro r x hx c hc
+  have h := (integer_path_gap hb hd e (f.symm.injective.comp hx) hc).trans
+    (DoublePower.gap_limsup hb hd e (f.symm.injective.comp hx) hc)
+  simpa only [Function.comp_def,hval] using h
 
 end CantorSpectrum

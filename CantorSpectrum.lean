@@ -14,3 +14,4 @@ public import CantorSpectrum.FloorFamily
 public import CantorSpectrum.IntegerCase
 public import CantorSpectrum.DimensionZero
 public import CantorSpectrum.Computable
+public import CantorSpectrum.FiniteBits

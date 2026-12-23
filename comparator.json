@@ -3,7 +3,8 @@
   "solution_module": "SpectrumReview.Solution",
   "theorem_names": [
     "CantorCertificate.spectrum_exists",
-    "CantorCertificate.prefix_spectrum"
+    "CantorCertificate.prefix_spectrum",
+    "CantorCertificate.integer_spectrum"
   ],
   "permitted_axioms": [
     "propext",

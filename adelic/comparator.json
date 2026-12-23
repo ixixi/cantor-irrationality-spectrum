@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SixReview.Challenge",
+  "solution_module": "SixReview.Solution",
+  "theorem_names": [
+    "CantorCertificate.explicit_six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
