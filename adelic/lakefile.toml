@@ -1,0 +1,19 @@
+name = "cantor-spectrum-adelic"
+version = "0.1.0"
+defaultTargets = ["ExplicitSix"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "reciprocal-floor-adelic"
+git = "https://github.com/ixixi/reciprocal-floor-series"
+rev = "125b88e19fcfa4151bc0c9b956a789a16b0fe75c"
+subDir = "adelic"
+
+[[lean_lib]]
+name = "CantorSpectrum"
+srcDir = ".."
+
+[[lean_lib]]
+name = "ExplicitSix"
