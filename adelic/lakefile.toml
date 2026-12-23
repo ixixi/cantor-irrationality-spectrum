@@ -8,7 +8,7 @@ autoImplicit = false
 [[require]]
 name = "reciprocal-floor-adelic"
 git = "https://github.com/ixixi/reciprocal-floor-series"
-rev = "125b88e19fcfa4151bc0c9b956a789a16b0fe75c"
+rev = "f570cc49b9bfe5899de10a909936a791339f9379"
 subDir = "adelic"
 
 [[lean_lib]]
@@ -17,3 +17,6 @@ srcDir = ".."
 
 [[lean_lib]]
 name = "ExplicitSix"
+
+[[lean_lib]]
+name = "OrbitSpectrum"

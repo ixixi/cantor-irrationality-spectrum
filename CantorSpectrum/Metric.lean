@@ -5,7 +5,7 @@ public import CantorSpectrum.Uniform
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.Measure.Filter
 
-/-! Two remaining inputs for the random construction. Each exceptional event
+/-! A reduction of the random construction to two estimates. Each exceptional event
 uses a single finite prefix of the bits, uniformly over all tuples of paths. -/
 
 @[expose] public section

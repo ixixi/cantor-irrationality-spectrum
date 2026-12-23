@@ -31,10 +31,13 @@ points has exponent $\tau$, and every difference of distinct points is Liouville
 We determine the exponent of every nontrivial rational linear combination of
 distinct points in the set. For a nonzero coefficient sum, the exponent is $\tau$ if some coefficient
 is half that sum, and two otherwise. If the coefficients sum to zero, the combination is Liouville.
-We use one random binary expansion for the entire set and count sign
-patterns on whole blocks. For $\tau=6$ we also give a deterministic construction
-using signed reciprocals of $\fl{A^{3^j}}$ for any nonintegral rational
-$A>1$. We verify the entire simultaneous law for this construction in Lean 4.
+Almost every single sequence of fair bits works simultaneously for all
+real $\tau\ge2$ and all orderings of the finite words in our construction.
+For any nonintegral rational $A>1$, signed reciprocals of $\fl{A^{3^j}}$
+give a deterministic construction for every finite exponent $\tau\ge6$
+attainable by a finite alphabet of rational coefficients on these
+denominators. Examples include $6$, $8$ and $18$. Lean~4 verifies
+the simultaneous law for both constructions.
 
 \end{abstract}
 
@@ -95,8 +98,8 @@ ensures that the combinations are irrational.
 Theorem~\ref{main} assigns both behaviours within a single set and,
 for $\tau>2$, a third exponent of our choice. The coefficients alone
 decide which occurs, in every arity. Moreover, Proposition~\ref{ai}
-and Theorem~\ref{six} prove independence for the entire images of the
-two constructions, almost surely in the first case.
+and Theorems~\ref{six} and~\ref{orbit} prove independence for the entire
+images of the constructions, almost surely in the first case.
 
 \paragraph{Points and sums.}
 Bugeaud \cite[Theorem~2]{B} constructs uncountably many points of each
@@ -178,7 +181,19 @@ For $t>1$ the earlier lengths sum to at most $\tau\sum_{s<t} n_s\le
 2\tau n_{t-1}$ by geometric comparison.
 \end{proof}
 
-We always take a union over these finite patterns before passing to
+\begin{theorem}\label{universal}
+Almost surely one sequence $(b_j)$ has the following property.
+For every real $\tau\ge2$, every integer $n_1>\tau+2$ and every
+bijective listing of the nonempty binary words, the image in
+\eqref{random} is an algebraically independent Cantor set over $\A$
+satisfying \eqref{law}.
+\end{theorem}
+
+The parameters and the listing may be chosen after seeing the bits.
+The resulting set can depend on these choices. We prove
+Theorem~\ref{universal} in Sections~3--5, obtaining
+Theorem~\ref{main} as a consequence.
+We count prefixes admitting any witnessing pattern before passing to
 almost sure statements. If the resulting probabilities are summable,
 the probability of any failure beyond a given stage is at most the
 corresponding tail sum. Thus almost surely there are only finitely many
@@ -186,70 +201,83 @@ failures. We may intersect these full measure events over countably
 many tests. This order also covers paths selected after seeing the sample.
 
 \section{Algebraic independence}
+Write the expansion as a common translation of a family supported
+only on the blocks. Put
+\[
+ U=\sum_{j\ge1} b_j2^{-j},\qquad
+ V_t=\sum_{j\in B_t}b_j2^{-j},\qquad
+ y_\omega=-2\sum_{t:w_t\prec\omega}V_t .
+\]
+Thus $x_\omega=U+y_\omega$. The two terms on the right use the same bits.
+
 \begin{proposition}\label{ai}
-Almost surely the family $(x_\omega)_{\omega\in\bits}$ is algebraically
-independent over $\A$.
+Whenever $V_t>0$ for all sufficiently large $t$, the family
+$(y_\omega)_{\omega\in\bits}$ is algebraically independent over $\A$.
+Almost surely, simultaneously for all choices in Theorem~\ref{universal},
+this positivity holds and the translated family
+$(x_\omega)_{\omega\in\bits}$ is algebraically independent over $\A$.
 \end{proposition}
 \begin{proof}
-Fix $r$ and a nonzero polynomial $P\in\Z[X_1,\ldots,X_r]$ of total degree
-$D\ge1$. For a tuple of paths let $v_t$ be the vector of sums through $L_t$,
-and $x$ its limit. Set
-\[
- Q_t(u)=P(v_t+u\one),\qquad
- U_t=\sum_{L_t<j\le n_{t+1}} b_j2^{-j}.
-\]
-Here $\one$ has every component equal to one. The partial sum through
-$N=n_{t+1}$ is $v_t+U_t\one$. Every partial sum and limit lies
-in $[-1,1]^r$, since $\sum_{j\ge1}2^{-j}=1$. The two vectors differ by
-at most $2^{-N}$ in each coordinate. Hence we may take
-$C_P=1+\max_{y\in[-1,1]^r}\sum_i|\partial_iP(y)|$, independently
-of the paths and bits, to obtain
+For each $n_1$ the probabilities of $V_t=0$ at $\tau=2$ are $2^{-n_t}$
+and are summable. Every larger $\tau$ only enlarges the blocks. This
+proves simultaneous eventual positivity, since $n_1$ is integer.
+First fix any sample satisfying the eventual positivity condition.
+For a tuple of distinct paths write $y=(y_{\omega_i})$ and let $v_t$
+be its truncation through $L_t$. Each coordinate of $v_t$ belongs to
+$2^{-L_t}\Z$ and differs from its limit by at most $2^{1-n_{t+1}}$.
+For every polynomial $P\in\Q[X_1,\ldots,X_r]$ of degree $D$ we have
 \begin{equation}\label{small}
- P(x)=0\quad\Longrightarrow\quad |Q_t(U_t)|\le C_P2^{-N}.
+ P(y)=0\quad\Longrightarrow\quad P(v_t)=0\quad\text{for all sufficiently large }t .
 \end{equation}
+Indeed, on a fixed bounded box $P$ is Lipschitz. Thus the value at $v_t$
+is $O_P(2^{-n_{t+1}})$, whereas a nonzero value has modulus at least
+$2^{-DL_t}$ divided by a fixed common denominator of the coefficients.
 
-For one pattern through $L=L_t$, condition on the first $L$ bits.
-Every coefficient of $Q_t$ belongs to $2^{-DL}\Z$. A nonzero constant
-cannot satisfy the bound in \eqref{small} for large $t$. For degree
-$1\le d\le D$ the leading coefficient has modulus at least $2^{-DL}$.
-Factoring over $\mathbb C$ shows that $U_t$ must be within
-$(C_P2^{DL-N})^{1/d}\le C_P^{1/D}2^{L-N/D}$ of one of the roots
-once $C_P2^{DL-N}<1$. The conditional law is uniform on
-$2^{N-L}$ grid points with spacing $2^{-N}$. The conditional probability
-that $Q_t\ne0$ and the bound holds is therefore
-\[
- O_P\big(2^{2L-N/D}+2^{L-N}\big).
-\]
-The event just counted depends only on the first $N$ bits. Averaging
-over the first $L$ of them and summing over at most $2^{rt}$ sign patterns
-still gives a summable bound, since $L\le\tau n_t$ and $N=n_t^3$.
-Intersecting over $r$ and $P$ shows
-that, almost surely, every relation $P(x)=0$ implies $Q_t\equiv0$ for all
-large $t$. Also, almost surely
-$V_t=\sum_{j\in B_t}b_j2^{-j}>0$ eventually, since the failure probabilities
-are $2^{-(L_t-n_t)}$.
+Fix a coordinate $i$. Infinitely often $v_{t+1}=v_t-2V_{t+1}e_i$
+by Lemma~\ref{prefix}. If $P(y)=0$, write
+$P(v+s e_i)=\sum_{j=0}^D P_j(v)s^j$.
+If some $P_j(y)$ is nonzero, take the least such $j$.
+Equation~\eqref{small} applied to the earlier coefficients makes them
+vanish at all sufficiently late $v_t$. Along the indicated subsequence,
+divide $P(v_{t+1})=0$ by $(-2V_{t+1})^j$ and let $t$ tend to infinity.
+This forces $P_j(y)=0$, a contradiction. Thus every rational polynomial
+relation at $y$ holds along each coordinate line through $y$. Applying
+this successively to rational translates of the polynomial shows that
+it vanishes on $y+\Q^r$, hence identically.
 
-Fix such a sample. For any tuple of distinct paths admitting a relation,
-take one of least total degree. For each $i$, Lemma~\ref{prefix} supplies
-infinitely many $t$ for which
+We next exclude relations after the translation by $U$. For a nonzero
+rational polynomial $P$ and $x=U\one+y$, where $\one$ is the vector
+of ones, the polynomial $P(x+s\one)$ is nonzero at $s=-U$.
+If $P(x)=0$, its first nonzero coefficient gives integers $d,K,l\ge0$
+such that
 \[
- v_t=v_{t-1}+(U_{t-1}+V_t)\one-2V_t e_i,
+ |s|^d\le K|P(x+s\one)|\qquad (|s|\le 2^{1-l}).
 \]
-where $e_i$ is the $i$th coordinate vector. For large such $t$, the
-two consecutive identities give
-\[
-  P(v_t)=Q_t(0)=0,\qquad
-  P(v_t+2V_te_i)=Q_{t-1}(U_{t-1}+V_t)=0.
-\]
-The segment between these points has positive length and shrinks to $x$.
-The mean value theorem gives a zero of $\partial_iP$ on each such
-segment, so continuity gives $\partial_iP(x)=0$. Some
-$\partial_iP$ is a nonzero polynomial of smaller degree, a contradiction.
-Clearing denominators proves independence over $\Q$. If a nonzero
-polynomial over $\A$ vanished at the tuple, let $F$ be the normal closure
-over $\Q$ of the field generated by its coefficients. The product of its
-conjugates over $\operatorname{Gal}(F/\Q)$ is a nonzero rational polynomial
-vanishing at the same tuple, a contradiction.
+Fix $r,P,d,K,l,n_1$ and a rational $T\ge2$ with $T+2<n_1$.
+Consider all samples with some $\tau\in[2,T]$, listing and tuple
+satisfying this inequality and $P(x)=0$. For large $t$ put
+$L=\fl{Tn_t}$ and $k=(r+2)L$. For every such choice the corrections
+have zero digits from $L+1$ through $n_{t+1}$.
+For each sample choose one witness. Record the first $l$ bits,
+the $r$ binary strings of length $L$ giving the digits of $-y_i/2$
+through that position, and bits $k+1,k+2$ of the sample.
+
+If two records agree, then $s=U'-U$ satisfies $|s|\le 2^{1-l}$.
+The two corrections differ coordinatewise by at most $4\cdot2^{-n_{t+1}}$.
+Since $P(x')=0$, the Lipschitz estimate gives
+$|s|^d\ll_{P,K}2^{-n_{t+1}}$, hence $|s|<2^{-(k+2)}$ for all large $t$.
+The two unsigned truncations through $k+2$ differ by less than three
+grid steps. Their last two bits agree, so the difference is a multiple
+of four steps. The truncations therefore coincide. There are at most
+$2^{l+rL+2}$ such prefixes of length $k+2$, giving outer probability
+at most $2^{l-2L}$, which tends to zero. The countable union over
+$r,P,d,K,l,n_1,T$ excludes every relation simultaneously, since
+every admissible $\tau$ lies below such a rational $T$.
+
+Finally a polynomial over $\A$ involves only finitely many algebraic
+coefficients. Taking the product of its conjugates over the normal
+closure of their field gives a nonzero rational polynomial vanishing
+at the same tuple. This proves both assertions over $\A$.
 \end{proof}
 
 On this event of probability one the map \eqref{random} is injective.
@@ -296,7 +324,7 @@ determinants, all divisible by $g$. Each determines $b$ modulo $D/g$
 and thus allows at most $g$ choices in one period. Each $b$ fixes $p$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{main}}
+\section{Proof of Theorems~\ref{main} and~\ref{universal}}
 Work first on the event of Proposition~\ref{ai}. If $S=0$, all coefficients
 outside the blocks vanish. The rational $z_{L_t}$ has reduced denominator
 at most $2^{L_t}$ and error at most $C2^{-n_{t+1}}$. Since $z$ is irrational
@@ -318,81 +346,91 @@ We must exclude, eventually, reduced fractions with
   2^m\le q<2^{m+1},\qquad |z-p/q|\le 2^{-(\alpha+\eps)m}.
 \end{equation}
 Since $2^{-(\alpha+\eps)m}<2^{1-N}$, such a fraction lies within
-$(C+2)2^{-N}$ of $z_N$. We count this necessary condition on the
-first $N$ bits, counting every continuation of each prefix that passes
-the test, whether or not \eqref{bad} holds for that continuation.
-For either $\alpha$,
-Lemma~\ref{patterns} gives $2^{o(m)}$ patterns. On every subinterval
-there are at most $2T(N)+1$ runs, so $C^u=2^{o(m)}$ uniformly.
+$(C+2)2^{-N}$ of $z_N$. We count the prefixes passing this finite test. Choose an integer $k$ with
+$\eps k>6+3\tau$, and put $d=\fl{m/k}$. We claim that the proportion
+of excluded prefixes in each of the following tests is $O_C(2^{-d})$.
+For the test at $\alpha=\tau$ allow all path tuples. For $\alpha=2$
+fix a block index $J$ and require that no block of index at least $J$
+meeting the observed digits has coefficient zero. This second test
+will apply whenever only finitely many zero blocks occur.
 
-\paragraph{Finitely many zero blocks.}
-Take $\alpha=2$ and fix an integer $J$ bounding the last zero position,
-allowing $J=0$. Equivalently we may impose a fixed cutoff on the
-block index beyond which zero blocks are forbidden. Consider all
-patterns satisfying the restriction through $N$. There are $O_C(2^{2m})$ possible fractions since $|z_N|\le C$.
-Lemma~\ref{fibers} with $h=0$ and $Z\le J$ gives a total probability
-at most $2^{-\eps m+o(m)}$ for fixed $J$, including all patterns.
-We will intersect over the countably many choices of $J$.
+Let $(n,L]$ be the last block starting before $N$, and set
+$F=\min(L,N)$. Let $A$ be the end of the preceding block. These indices
+depend only on $N$ and the schedule. For large $m$ the block index
+exceeds any fixed $J$, and $A=O_\tau(n^{1/3})\le d$.
+After digit $A$ there are just three runs, with respective endpoints
+$n,F,N$ and coefficients $S,a,S$. The last run may be empty.
+The choice of $k$ gives $N\ge 2m+2+4d$ for large $m$.
 
-\paragraph{A bound of $\tau$ without a restriction on the zero blocks.}
-Now take $\alpha=\tau$. If there is no zero block meeting $[1,N]$, the
-preceding count applies with $J=0$. Otherwise, for a given pattern, let
-$(n,L]$ be the last zero block with $n<N$. Even when $L>N$, its endpoint
-is determined by its starting position. Earlier zero digits number
-$O_\tau(n^{1/3})=o(m)$ by Lemma~\ref{patterns}.
-The threshold below gives a surplus of digits on one side of the block.
-If $L\le(\tau+\eps/2)m$, then $N-L\ge\eps m/2$. Otherwise
-$L\le\tau n$ gives $n-m>\eps m/(2\tau)$, which will control exact
-matches with dyadic rationals.
+For each excluded binary string choose a witnessing tuple and fraction.
+Given that fraction, the partial sums $z_j$ at the four cuts $A,n,F,N$
+can each be specified using $O_C(1)$ choices. Indeed
+$|z_j-p/q|\le 3(C+2)2^{-j}$ and $2^jz_j$ is an integer.
+On a run with a known nonzero coefficient the two endpoint sums
+determine its bits uniquely by the ordinary finite binary expansion.
+This observation allows the count to include all patterns at once.
 
-\smallskip\noindent
-\emph{Case 1.} Suppose $L\le(\tau+\eps/2)m$. Condition on the first $L$
-bits. Candidate fractions lie within $O_C(2^{-L})$ of $z_L$, since
-$|z_N-z_L|\le C2^{-L}$. Distinct fractions are separated by at least
-$2^{-2m-2}$. There are $O_C(1+2^{2m-L})$ candidates. Every coefficient
-on $(L,N]$ is nonzero. Lemma~\ref{fibers} bounds the conditional probability by
-\[
- O_C(1+2^{2m-L})\,2^{-(N-L)+o(m)}\le 2^{-\eps m/2+o(m)}.
-\]
-Here $2m-N\le-\eps m$ because $\tau\ge2$. The estimate is uniform in the
-conditioned bits.
+\paragraph{Nonzero middle coefficient.}
+There are $O_C(2^{2m})$ fractions in the bounded range under consideration
+and at most $2C+1$ choices of $a$. Record the first $A$ bits, the
+fraction, $a$ and the endpoint data. This determines the whole string,
+so the proportion is $O_C(2^{A+2m-N})$. This case covers the test
+at $\alpha=2$ with the cutoff.
 
-\smallskip\noindent
-\emph{Case 2.} Suppose $L>(\tau+\eps/2)m$. Let $M=\min(L,N)$ and
-$D=2^n$. Write $z_n=b/D$ with $|b|\le CD$. The finite necessary condition
-and $|z_N-z_n|\le C2^{-M}$ imply
+\paragraph{Zero middle coefficient and $F+A+d\le N$.}
+Record the first $F$ bits and $z_A$, which has $O_C(2^A)$ possible
+values. These data determine $z_F=z_n$. Candidate fractions are
+within $O_C(2^{-F})$ of $z_F$ and are at least $2^{-2m-2}$ apart.
+There are $O_C(1+2^{2m-F})$ choices. Once the fraction and $z_N$
+are specified, the remaining bits are determined. The proportion is
+$O_C(2^{A+F-N}+2^{A+2m-N})$.
+
+\paragraph{Zero middle coefficient and $F+A+d>N$.}
+Here $\alpha=\tau$ and
+$F>N-2d\ge \tau m+(4+3\tau)d$. Thus $F\ge 2m+2+A+d$ and
+$n\ge m+1+A+d$, using $F\le\tau n$.
+Put $D=2^n$ and $z_n=b/D$. Since $z_n=z_F$ we have
 \begin{equation}\label{detbound}
-             |bq-Dp|\ll_C 2^{n+m-M}.
+             |bq-Dp|\le 3(C+2)2^{n+m+1-F}.
 \end{equation}
-For nonzero determinant, Lemma~\ref{det} applies on each of $O_C(1)$
-periods by translating $b$ by multiples of $D$ and adjusting $p$.
-Summing over $q$ leaves $O_C(2^{n+2m-M})$ possible numerators $b$.
-There is no additive constant in this count. Each numerator has
-probability at most $2^{-n+o(m)}$ by Lemma~\ref{fibers} through digit $n$.
-The resulting bound is $2^{2m-M+o(m)}\le2^{-\eps m/2+o(m)}$.
+If the determinant is nonzero, Lemma~\ref{det} applies in $O_C(1)$
+periods, translating $b$ by multiples of $D$ and adjusting $p$.
+Summing over $q$ leaves $O_C(2^{n+2m-F})$ possible triples $(b,p,q)$.
+There is no additive constant in this bound.
+If the determinant vanishes, the reduced denominator divides $2^n$,
+so $q=2^m$. There are $O_C(2^m)$ such triples. In either case record
+also the first $A$ bits, the choice of $z_A$ given the fraction, and
+all $N-n$ bits after digit $n$. The intervening run is determined.
+The proportion is therefore $O_C(2^{A+2m-F}+2^{A+m-n})$.
 
-If the determinant vanishes, $p/q=b/2^n$. In lowest terms $q$ must
-be a power of two, hence $q=2^m$. There are only $O_C(2^m)$ such
-values in $[-C,C]$. Using the surplus of digits before the block,
-the same point bound gives
-\[
-                 2^{m-n+o(m)}\le 2^{-\eps m/(2\tau)+o(m)}.
-\]
-This treats exact hits without any assumption on bits after $N$.
+\paragraph{Uniformity in the parameters.}
+Each bound is $O_C(2^{-d})$. In fact this count applies to all witnesses
+at fixed integer data $C,S,d,A,n,F,N,m$, with $S\ne0$, $A\le n\le F\le N$
+and $2m+2+A+d\le N$. Allow arbitrary bounded integer digits through
+$A$ and all middle coefficients $|a|\le C$. In the last case with
+$a=0$ and $F+A+d>N$, impose the two inequalities
+$n\ge m+1+A+d$ and $F\ge2m+2+A+d$ derived above. The records still
+determine the observed bits since they retain the initial bits and
+specify the required partial sums. Thus no choice of a real parameter
+or listing enters these counts.
 
-\smallskip
-All bounds remain summable over $m$ after the finite pattern union.
-Intersect the resulting full measure events over $r,c,\eps,J$ and with
-the event of Proposition~\ref{ai}. For any sample in this intersection,
-every tuple has the required upper bound, since a larger exponent would
-give \eqref{bad} infinitely often for some rational $\eps>0$. Taking the
-image in \eqref{random} finishes the proof.\qed
+Fix a positive integer $R$. For each $d\ge1$ take the union over
+$A,n,F,N,m<Rd$. The probability is $O_C((Rd)^5 2^{-d})$, summable
+in $d$. Almost surely for every integer $C,S,R$ with $S\ne0$ there
+are no such witnesses for all sufficiently large $d$. Intersect this
+event with that of Proposition~\ref{ai}. Now choose the parameters,
+the listing, the tuple and the coefficients. For each $\eps$ and the
+corresponding $k$, one can fix $R$ so large that $N<Rd$ eventually,
+since $N=\lceil(\alpha+\eps)m\rceil$ and $d=\fl{m/k}$.
+All five integer indices are then covered. A larger exponent would give
+\eqref{bad} infinitely often for some rational $\eps>0$, a contradiction.
+This proves Theorem~\ref{universal} and hence Theorem~\ref{main}.\qed
 
-\section{An explicit Cantor set from reciprocal floors}
+\section{Explicit Cantor sets from reciprocal floors}
 We now apply the prefix rule to a deterministic series. We first prove
 bounds valid even at integer bases. For nonintegral rational bases,
-two results on reciprocal floor series give the full conclusion of
-Theorem~\ref{main} at $\tau=6$, independently of the random construction.
+we obtain Theorem~\ref{main} first at $\tau=6$ and then for a family
+of exponents determined by the ternary Cantor set.
 
 Fix a rational $A>1$ and write $P_j=\fl{A^{3^j}}$ for $j\ge1$.
 The reason for the base three can be seen by comparing a partial
@@ -578,27 +616,73 @@ $\mu(\sum_i c_i X_{\omega_i})=G(c,\omega)$, and
 Proposition~\ref{growth} gives the claimed values.
 \end{proof}
 
+\paragraph{Other attainable exponents.}
+A single reversal at a power of two produces the value six. To prescribe
+a different value, we use a whole word of signs for each prefix test.
+Let $\mathcal M_A$ denote the finite irrationality exponents of sums
+$\sum_{j\ge1}a_j/P_j$ with infinite support and coefficients in a finite
+subset of $\Q$. By \cite[Theorem~1.3]{F}, $\tau\in\mathcal M_A$ if and
+only if $t=2/\tau$ belongs to the middle-thirds Cantor set and is no
+larger than any shift of its ternary expansion in digits $0,2$.
+
+\begin{theorem}\label{orbit}
+For any nonintegral rational $A>1$ and any $\tau\in\mathcal M_A$ with
+$\tau\ge6$, the following signed reciprocal series gives an algebraically
+independent Cantor set satisfying \eqref{law}. In particular this works
+for $\tau=8$ and for $\tau=2\cdot3^m$ with every integer $m\ge1$.
+\end{theorem}
+\begin{proof}
+Write $t=\sum_{i\ge1}2d_i3^{-i}$, $d_i\in\{0,1\}$. Since $t\le1/3$,
+we have $d_1=0$. Number the positions by $n=j-1$. In the block $k^2\le n<(k+1)^2$,
+$k\ge0$, place the binary word
+\[
+ \underbrace{1\cdots1}_{k+1}\ d_kd_{k-1}\cdots d_1 .
+\]
+For the path $\omega$ assign a minus sign exactly at the zeros of
+this word when $w_{k+1}\prec\omega$. All other signs are positive.
+Let $Y_\omega$ be the sum of the resulting signed reciprocals $1/P_{n+1}$.
+
+Fix a tuple of distinct paths and coefficients as in Theorem~\ref{main}.
+If $S=0$, the first $k+1$ positions of each word cancel. Choose $i$
+with $c_i\ne0$. Infinitely many words match only path $i$ by
+Lemma~\ref{prefix}. Their last position has coefficient $-2c_i\ne0$.
+The support thus has unbounded gaps, giving infinite exponent by
+\cite[Theorem~1.1]{F}.
+
+For $S\ne0$ every initial run of ones survives. In a sufficiently late
+word the coefficient at each zero is either $S$ or $S-2c_i$, with the
+same choice throughout the word. If no $2c_i=S$, all late positions
+survive and the exponent is two. Otherwise infinitely many words
+match only a path with $2c_i=S$. The support keeps the entire prescribed
+pattern in those words and can only fill in omissions elsewhere.
+The construction in the proof of \cite[Theorem~1.3, \S8]{F} therefore
+gives exponent $2/t=\tau$.
+
+These cases also show that every nonzero rational linear form detects
+infinitely many sign rows. As in Theorem~\ref{six}, this gives algebraic
+independence and hence injectivity. Uniform convergence gives continuity,
+so the image is Cantor. Finally, $1/4$ alternates with $3/4$ under
+the shift, and $3^{-m}$ shifts to $1$ in $m$ steps through increasing
+values. These give the stated examples.
+\end{proof}
+
 \section{Scope of the formal verification}
 The formalization proves Proposition~\ref{growth} and
-Theorems~\ref{explicit}--\ref{six} unconditionally. In particular,
+Theorems~\ref{explicit}--\ref{orbit} unconditionally. In particular,
 \code{CantorSpectrum.explicit\_six} takes only a nonintegral rational
 base $A>1$ and a listing. The corollary \code{spectrum\_six} asserts
 existence without parameters. Its proof chooses $A=3/2$.
 The integer-base comparison using Zhang's theorem is outside
 the formalization.
 
-For general $\tau$, Sections~2--5 give a complete mathematical proof.
-The Lean theorem \code{Random.exists\_of\_estimates} still assumes
-two inputs for the chosen measure. For fair bits these are almost sure
-algebraic independence (Proposition~\ref{ai}) and summability over $m$
-of the probabilities of the finite tests in Section~5.
-Without a cutoff the test at exponent $\tau$ covers all path tuples.
-With a cutoff the test at exponent two covers only tuples for which
-no zero block at or beyond the specified block index meets the observed
-digits. The equivalence \code{Random.summableTests\_iff}
-expresses the second input in terms of the proportions of excluded
-binary strings. The lower bound \code{Random.lower} assumes
-irrationality of the combination.
+For every real $\tau\ge2$, \code{spectrum\_exists} proves
+Theorem~\ref{main} without additional hypotheses.
+The stronger \code{Random.ae\_universal} proves
+Theorem~\ref{universal}. One sample works for all admissible
+parameters and listings simultaneously. The proof combines the independence of
+Proposition~\ref{ai} with the summable estimates from Section~5.
+It takes the exceptional set over all path tuples before estimating
+its probability. Only countably many tests enter the final intersection.
 
 The table uses the namespace \code{CantorSpectrum}. Its predicate
 \code{Spectrum} combines the Cantor property, algebraic independence
@@ -613,42 +697,50 @@ mathlib's \code{LiouvilleWith}.
 Mathematical step & Lean declarations\\ \hline
 Lemma~\ref{prefix} and zero blocks &
 \code{prefixSeparation}, \code{single\_hits}, \code{zero\_blocks\_iff}\\
-Patterns and almost sure avoidance &
-\code{pattern\_count}, \code{uniform\_avoidance}\\
+Lemma~\ref{patterns} &
+\code{Windows.signs\_bound}, \code{Windows.observed\_bound},
+\code{Windows.prior\_length}\\
 Fair bits and eventual positivity of $V_t$ &
 \code{Random.fairBits\_on}, \code{Random.ae\_increment\_pos}\\
 Integer counts in Lemmas~\ref{fibers} and~\ref{det} &
 \code{Blocks.fiber\_bound}, \code{determinant\_count}\\
 Continuity and the lower bounds for \eqref{random} &
 \code{Random.continuous\_point}, \code{Random.lower}\\
-Conditional proof of Theorem~\ref{main} &
-\code{Random.ae\_upper}, \code{Random.exists\_of\_estimates}\\
+Proposition~\ref{ai} &
+\code{Random.corr\_independent\_all}, \code{Random.ae\_independent\_upto}\\
+Section~5, upper bounds &
+\code{Random.prefix\_estimate}, \code{Random.fair\_summable}\\
+Theorems~\ref{main} and~\ref{universal} &
+\code{spectrum\_exists}, \code{Random.ae\_universal}\\
 Proposition~\ref{growth} &
 \code{growth\_eq\_subsequence}, \code{subsequence\_trichotomy}\\
 Theorem~\ref{explicit} &
 \code{floor\_series\_lower}, \code{floor\_cantor\_lower}\\
 Theorem~\ref{differences} &
 \code{floor\_differences\_independent}\\
-Theorem~\ref{six} & \code{explicit\_six}, \code{spectrum\_six}\\ \hline
+Theorem~\ref{six} & \code{explicit\_six}, \code{spectrum\_six}\\
+Theorem~\ref{orbit} & \code{Orbit.explicit}, \code{Orbit.attainable},
+\code{Orbit.eight}, \code{Orbit.powers}\\ \hline
 \end{tabular}
 \end{center}
 
 \paragraph{Versions.}
-The \href{https://github.com/ixixi/cantor-irrationality-spectrum/tree/f81c20c609043ac1c55ba7bb2c2062814c420aa5}{Cantor repository at \code{f81c20c}}
-has two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
+The accompanying Lean sources have two builds. The root uses Lean 4.35.0, mathlib \code{56a0058} and
 the \href{https://github.com/ixixi/reciprocal-floor-series/tree/116ef21c8f075cf27ebd1a1631ef859798f33038}{reciprocal floor series library at \code{116ef21}}.
-For Theorem~\ref{six} the \code{adelic} build uses Lean 4.35.0-rc3,
+For Theorems~\ref{six} and~\ref{orbit} the \code{adelic} build uses Lean 4.35.0-rc3,
 mathlib \code{5e0c4e5} and
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/125b88e19fcfa4151bc0c9b956a789a16b0fe75c/adelic}{the library's \code{adelic} package at \code{125b88e}}.
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/f570cc49b9bfe5899de10a909936a791339f9379/adelic}{the library's \code{adelic} package at \code{f570cc4}}.
 In \code{ExplicitSix.lean} the proof applies
 \code{explicit\_of\_finite\_estimates} to the two estimates
 \code{separation\_rat} and \code{prefix\_estimate\_rat} from
-\code{FloorAdelic}.
+\code{FloorAdelic}. The proof in \code{OrbitSpectrum.lean} uses
+\code{Follows.growth\_eq} from the same library.
 
 \paragraph{Use of AI.}
 OpenAI Codex drafted the English manuscript, developed the Lean proofs,
-proved Theorem~\ref{differences}, and revised the upper bound in Section~5 by counting exact matches
-according to their reduced dyadic denominators. Gemini provided feedback on an earlier draft.
+proved Theorem~\ref{differences}, and developed the proofs in
+Sections~3 and~5 using sparse corrections and finite prefix counts. Gemini Carbon and GPT~6.3 Astra suggested extending the deterministic
+construction beyond six. Codex developed the proof of Theorem~\ref{orbit}.
 
 \begin{thebibliography}{9}
 \small
@@ -666,9 +758,9 @@ according to their reduced dyadic denominators. Gemini provided feedback on an e
 \href{https://doi.org/10.4064/fm-61-2-165-169}{Algebraic independence and measure},
 \emph{Fund. Math.} \textbf{61} (1967), 165--169.
 \bibitem{F} Y. Odagiri,
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/ecdb0a61aa86df215033a320e4f0cc07e3c6f2fb/paper}
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/491a595a68614c263e8873e9d41d8fc45431ecce/paper/preprint.pdf}
 {Irrationality exponents and algebraic independence of reciprocal floor series},
-preprint (2026), revision \code{ecdb0a6}.
+preprint (2026), revision \code{491a595}.
 \bibitem{S} J. Schleischitz,
 Metric results on sumsets and Cartesian products of classes of Diophantine sets,
 \emph{Results Math.} \textbf{78} (2023), no.~6, Paper No.~215.

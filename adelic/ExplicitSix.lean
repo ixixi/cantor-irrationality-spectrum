@@ -1,6 +1,7 @@
 module
 
 public import CantorSpectrum.FloorFamily
+public import OrbitSpectrum
 public import FloorAdelic.Separation
 public import FloorAdelic.Prefix
 

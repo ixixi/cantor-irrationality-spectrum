@@ -2,17 +2,34 @@
 
 [Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-Lean 4 results on signed floor series and a partial formalization of *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
+Lean 4 proofs for *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
 
-For a fixed finite real $\tau\ge2$, the goal is one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ should equal
+For a fixed finite real $\tau\ge2$, the main theorem provides one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ equals
 
 - $\infty$ if $S=0$,
 - $\tau$ if $S\ne0$ and $2c_i=S$ for some $i$,
 - $2$ otherwise.
 
-Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. **For $\tau=6$ the explicit construction and the full law are proved in Lean.** The probabilistic proof for arbitrary $\tau$ is partially formalized.
+Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. **Lean proves this law for every real $\tau\ge2$.** There are also deterministic constructions at every finite exponent $\tau\ge6$ attainable by a reciprocal floor series, including $6,8,18$.
 
-## An explicit solution at six
+## General real exponents
+
+The [main theorem](CantorSpectrum/FairSpectrum.lean) takes only the stated lower bound on $\tau$.
+
+```lean
+CantorSpectrum.spectrum_exists {τ : ℝ} (hτ : 2 ≤ τ) :
+    ∃ K : Set ℝ, Spectrum (ENNReal.ofReal τ) K
+```
+
+The stronger [`Random.ae_universal`](CantorSpectrum/Universal.lean) allows the parameters to be chosen **after** sampling the bits. With probability one, the same bit sequence works for every real $\tau\ge2$, every integer $n_1>\tau+2$ and every bijective listing of nonempty binary words. The resulting Cantor set can depend on these choices. For each such set the law holds for all arities, tuples and coefficients simultaneously. Use the [elementary build](#elementary-build-from-the-repository-root) to check these proofs.
+
+## Deterministic constructions
+
+[OrbitSpectrum](adelic/OrbitSpectrum.lean) takes a nonintegral rational $A>1$ and a finite $\tau\ge6$ realized by a series with denominators $\lfloor A^{3^j}\rfloor$, a finite rational alphabet and infinite support. The theorem `Orbit.attainable` gives an explicit Cantor set with the same simultaneous law. The equivalent parameter condition in `Orbit.explicit` is that $t=2/\tau$ belongs to the ternary Cantor set and no shift of its digits $0,2$ is smaller than $t$.
+
+In the block of indices $k^2\le j-1<(k+1)^2$, keep the first $k+1$ signs positive. Read the first $k$ ternary digits of $t$ backwards. A zero gives a minus sign precisely for paths beginning with word $k+1$ of the chosen listing. Theorems `Orbit.eight` and `Orbit.powers` specialize this to eight and to every $2\cdot 3^m$ with $m\ge1$.
+
+### A simpler solution at six
 
 For every nonintegral rational $A>1$ and every bijective listing of nonempty binary words, [`CantorSpectrum.explicit_six`](adelic/ExplicitSix.lean) proves the full statement for the image of the map
 
@@ -20,13 +37,13 @@ $$
 \omega\longmapsto\sum_{j\ge1}\frac{\epsilon_j(\omega)}{\lfloor A^{3^j}\rfloor}.
 $$
 
-The sign is negative exactly when $j=2^t$ for $t\ge1$ and word number $t is a prefix of $\omega$. The image is homeomorphic to Cantor space and algebraically independent over $\overline{\mathbb Q}$. The same set works for all rational linear combinations simultaneously. In particular, for distinct points $x,y$ in this set,
+The sign is negative exactly when $j=2^t$ for $t\ge1$ and word number $t$ is a prefix of $\omega$. The image is homeomorphic to Cantor space and algebraically independent over $\overline{\mathbb Q}$. The same set works for all rational linear combinations simultaneously. In particular, for distinct points $x,y$ in this set,
 
 $$
 \mu(x)=2,\qquad \mu(x+y)=6,\qquad \mu(x-y)=+\infty.
 $$
 
-[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at 125b88e](https://github.com/ixixi/reciprocal-floor-series/tree/125b88e19fcfa4151bc0c9b956a789a16b0fe75c) for both finite estimates.
+[`CantorSpectrum.spectrum_six`](adelic/ExplicitSix.lean) takes $A=3/2$ and proves `∃ K : Set ℝ, Spectrum 6 K` with no parameters. The [combined build](#combined-build-for-the-exact-spectrum) uses [reciprocal-floor-series at f570cc4](https://github.com/ixixi/reciprocal-floor-series/tree/f570cc49b9bfe5899de10a909936a791339f9379) for both finite estimates.
 
 ## The ratio and results including integer bases
 
@@ -57,14 +74,18 @@ The elementary build uses [reciprocal-floor-series at 116ef21](https://github.co
 | [`determinant_count`](CantorSpectrum/Determinant.lean) | For $0\le b<D$ at most $2H$ pairs $(b,p)$ satisfy $0<\lvert qb-Dp\rvert\le H$. |
 | [`Random.ae_increment_pos`](CantorSpectrum/FairBits.lean) | For the fair product measure, almost surely every sufficiently late block has positive increment. |
 | [`Random.summableTests_iff`](CantorSpectrum/FairBits.lean) | The probability tests are equivalent to summability of the exact proportions of excluded finite strings. |
-| [`Random.exists_of_estimates`](CantorSpectrum/Metric.lean) | For any finite $\tau\ge2$, existence follows from two measure estimates for one common sample space. |
+| [`Random.corr_independent_all`](CantorSpectrum/Correction.lean) | Independence of the entire family of sparse corrections under eventual positivity of the block increments. |
+| [`Random.ae_independent`](CantorSpectrum/CommonTranslation.lean) | Almost sure algebraic independence of the translated points over the algebraic numbers. |
+| [`Random.prefix_estimate` and `Random.fair_summable`](CantorSpectrum/FairSpectrum.lean) | Excluded prefixes have geometrically decaying proportions and their probabilities are summable. |
+| [`Random.ae_spectrum` and `spectrum_exists`](CantorSpectrum/FairSpectrum.lean) | The full simultaneous law almost surely for the common-bit model, and the corresponding existence theorem. |
+| [`Random.ae_universal` and `Random.universal`](CantorSpectrum/Universal.lean) | Almost every sample works for all choices of $\tau$, initial value and listing at once. In particular, such a sample exists. |
 | [`floor_sum` and `floor_difference`](CantorSpectrum/FloorLower.lean) | For any rational base greater than one, distinct pairs have sum exponent at least six and difference exponent infinity. |
 | [`explicit_six`](adelic/ExplicitSix.lean) | For every nonintegral rational $A>1$, the image has spectrum six, including algebraic independence. |
 | [`explicit_of_finite_estimates`](CantorSpectrum/FloorFamily.lean) | The finite block separation and prefix estimates in the arithmetic library suffice for the full law at six. |
 | [`B6.classify`](CantorSpectrum/Series.lean) | At a rational base $A>1$, B6 transfers the ratio computation to the actual signed series. |
 | [`explicit_cantor`](CantorSpectrum/Explicit.lean) | For a nonintegral rational $A>1$, B2 and B6 give the full law at six for the image of the signed reciprocal-floor series. |
 
-**Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.fairBits` is the product measure of independent fair coins. For this measure, `Random.badPrefix_probability` gives the exact probability of each test, including when the cutoff splits a block. `Random.ae_upper` intersects full-measure events only over countable test data.
+**Common binary expansion.** Write each point as a common unsigned sum plus a sparse correction. [The corrections](CantorSpectrum/Correction.lean) are algebraically independent whenever all sufficiently late blocks contain a one. [The translation argument](CantorSpectrum/CommonTranslation.lean) then bounds the number of prefixes that can witness a polynomial relation. The [rational approximation count](CantorSpectrum/PrefixCount.lean) uses the last block that starts before the cutoff. It handles a partially observed block and separates exact dyadic matches from nonzero determinants. Both arguments include all possible tuples before taking probabilities.
 
 **Explicit construction.** For a fixed tuple, the sign rows form a finite alphabet. `CantorSpectrum.coeff_frequent` ensures that every nonzero rational linear form detects infinitely many rows. Thus `FloorAdelic.prefix_estimate_rat` gives algebraic independence via `B2_of_prefix_estimate`. The same support calculation and `FloorAdelic.separation_rat` give the exact exponent via `B6_of_separation`. The two arguments meet in `explicit_of_finite_estimates`.
 
@@ -82,13 +103,14 @@ lake build
 lake env lean Verify.lean
 ```
 
-This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of both theorems and verifies the three displayed exponents at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 85,132 declarations including dependencies.
+This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of six declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. A local con-ron replay accepted 85,341 declarations including dependencies.
 
 With `leanexport` and `con-ron` installed, replay the proofs from `adelic/` with
 
 ```bash
 out=$(mktemp)
-lake env leanexport ExplicitSix -- CantorSpectrum.explicit_six CantorSpectrum.spectrum_six > "$out"
+mapfile -t names < <(awk '/^#print axioms/ {print $3}' Verify.lean)
+lake env leanexport ExplicitSix -- "${names[@]}" > "$out"
 lake env con-ron --jobs=6 "$out"
 rm "$out"
 ```
@@ -105,7 +127,7 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 59 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. The independent comparison below covers the ratio theorem.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 83 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. An independent con-ron replay accepted 39,258 declarations including dependencies. The independent comparison below covers the ratio theorem.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
@@ -118,4 +140,4 @@ The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate pro
 
 ## Use of AI
 
-OpenAI Codex developed the Lean proofs, drafted the English manuscript and revised the upper bound in Section 5. No independent peer review or priority claim is implied.
+OpenAI Codex developed the Lean proofs, drafted the English manuscript and developed the sparse correction and finite counting proofs in Sections 3 and 5. No independent peer review or priority claim is implied.

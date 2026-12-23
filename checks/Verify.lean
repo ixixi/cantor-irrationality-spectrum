@@ -41,6 +41,30 @@ set_option pp.funBinderTypes true
 #check Random.summableTests_iff
 #check Random.ae_window_hit
 #check Random.ae_increment_pos
+#check Random.corr_independent
+#check Random.ae_independent
+#check Random.exists_of_counts
+#check Windows.observed_bound
+#check Windows.prior_length
+#check Windows.signs_bound
+#check Random.corr_independent_all
+#check Random.stable_corr
+#check Random.rare_null
+#check Random.recover_run
+#check Random.Test.dyadic_exact
+#check Random.Test.miss_recover
+#check Random.Test.count
+#check Random.prefix_estimate
+#check Random.fair_summable
+#check Random.ae_spectrum
+#check spectrum_exists
+#check Random.ae_independent_upto
+#check Random.obstruction_count
+#check Random.prefix_obstruction
+#check Random.possible_summable
+#check Random.ae_avoids_cuts
+#check Random.ae_universal
+#check Random.universal
 #check Random.ae_upper
 #check Random.exists_of_estimates
 #check floor_series_lower
@@ -58,9 +82,14 @@ set_option pp.funBinderTypes true
 #print Random.coin
 #print Random.fairBits
 #print Random.increment
+#print Random.corr
+#print Random.corrDigit
+#print Random.activeBits
 #print Random.point
 #print Random.digit
 #print Random.SummableTests
+#print Random.obstruction
+#print Random.possible
 #print Random.badPrefix
 #print Base
 #print B2
@@ -113,6 +142,30 @@ set_option pp.funBinderTypes true
 #print axioms Random.summableTests_iff
 #print axioms Random.ae_window_hit
 #print axioms Random.ae_increment_pos
+#print axioms Random.corr_independent
+#print axioms Random.ae_independent
+#print axioms Random.exists_of_counts
+#print axioms Windows.observed_bound
+#print axioms Windows.prior_length
+#print axioms Windows.signs_bound
+#print axioms Random.corr_independent_all
+#print axioms Random.stable_corr
+#print axioms Random.rare_null
+#print axioms Random.recover_run
+#print axioms Random.Test.dyadic_exact
+#print axioms Random.Test.miss_recover
+#print axioms Random.Test.count
+#print axioms Random.prefix_estimate
+#print axioms Random.fair_summable
+#print axioms Random.ae_spectrum
+#print axioms spectrum_exists
+#print axioms Random.ae_independent_upto
+#print axioms Random.obstruction_count
+#print axioms Random.prefix_obstruction
+#print axioms Random.possible_summable
+#print axioms Random.ae_avoids_cuts
+#print axioms Random.ae_universal
+#print axioms Random.universal
 #print axioms Random.ae_upper
 #print axioms Random.exists_of_estimates
 #print axioms floor_series_lower
