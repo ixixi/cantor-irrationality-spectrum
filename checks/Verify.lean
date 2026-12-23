@@ -43,6 +43,12 @@ set_option pp.funBinderTypes true
 #check Random.ae_increment_pos
 #check Random.ae_upper
 #check Random.exists_of_estimates
+#check floor_series_lower
+#check floor_linear_lower
+#check floor_point_injective
+#check floor_cantor_lower
+#check floor_sum
+#check floor_difference
 #check B6.classify
 #check explicit_cantor
 #check explicit_exists
@@ -109,6 +115,12 @@ set_option pp.funBinderTypes true
 #print axioms Random.ae_increment_pos
 #print axioms Random.ae_upper
 #print axioms Random.exists_of_estimates
+#print axioms floor_series_lower
+#print axioms floor_linear_lower
+#print axioms floor_point_injective
+#print axioms floor_cantor_lower
+#print axioms floor_sum
+#print axioms floor_difference
 #print axioms B6.classify
 #print axioms B2.independent
 #print axioms explicit_cantor

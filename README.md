@@ -1,6 +1,6 @@
 # Irrationality exponents on a Cantor set
 
-Lean 4 formalization of the growth-rate calculation and two reductions for *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
+Lean 4 results on signed floor series and a partial formalization of *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
 
 For a fixed finite real $\tau\ge2$, the goal is one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ should equal
 
@@ -10,7 +10,7 @@ For a fixed finite real $\tau\ge2$, the goal is one Cantor set $K\subset\mathbb 
 
 Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. The preprint gives a probabilistic proof. **The general existence theorem is only partially formalized.**
 
-## Unconditional result
+## Unconditional results
 
 [`CantorCertificate.prefix_spectrum`](CantorSpectrum/Certificate.lean) states the full ratio calculation without project-specific definitions. Enumerate all nonempty binary words starting at $t=1$. At stage $j=2^t$ change the sign of a path to $-1$ when the word is a prefix of that path. All other signs are positive. Retain a stage if the dot product of its sign row with $c$ is nonzero.
 
@@ -23,7 +23,11 @@ $$
 
 obeys the law above with $\tau=6$. The proof works for any bijective listing. Lean stores stage $j$ at index $j-1$.
 
-## Two constructions and their remaining inputs
+[`CantorSpectrum.floor_cantor_lower`](CantorSpectrum/FloorLower.lean) proves that for every rational $A>1$ the signed series with denominators $\lfloor A^{3^j}\rfloor$ gives a Cantor set. Every nontrivial rational linear combination of distinct points is irrational. Its exponent is at least the value of the law with $\tau=6$, so the zero-sum case is exact. In particular, differences of distinct points are Liouville, and sums of distinct pairs have exponent at least six.
+
+The arithmetic proof is in [reciprocal-floor-series at ac98bfb](https://github.com/ixixi/reciprocal-floor-series/tree/ac98bfb5903f04194b9f440af978ed00f8e5ad60). It needs only the product of the preceding denominators as a common denominator. The library also proves that the lower bound can be strict at integer bases.
+
+## Scope of the verification
 
 | Declaration in `CantorSpectrum` | What is proved |
 |---|---|
@@ -34,12 +38,13 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 | [`Random.ae_increment_pos`](CantorSpectrum/FairBits.lean) | For the fair product measure, almost surely every sufficiently late block has positive increment. |
 | [`Random.summableTests_iff`](CantorSpectrum/FairBits.lean) | The probability tests are equivalent to summability of the exact proportions of excluded finite strings. |
 | [`Random.exists_of_estimates`](CantorSpectrum/Metric.lean) | For any finite $\tau\ge2$, existence follows from two measure estimates for one common sample space. |
+| [`floor_sum` and `floor_difference`](CantorSpectrum/FloorLower.lean) | The pairwise conclusions for the explicit series hold for any rational base greater than one. |
 | [`B6.classify`](CantorSpectrum/Series.lean) | At a rational base $A>1$, B6 transfers the ratio computation to the actual signed series. |
 | [`explicit_cantor`](CantorSpectrum/Explicit.lean) | For a nonintegral rational $A>1$, B2 and B6 give the full law at six for the image of the signed reciprocal-floor series. |
 
 **Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.fairBits` is the product measure of independent fair coins. For this measure, `Random.badPrefix_probability` gives the exact probability of each test, including when the cutoff splits a block. `Random.ae_upper` intersects full-measure events only over countable test data.
 
-**Floor series.** The positive denominators are $\lfloor A^{3^j}\rfloor$. B2 asserts algebraic independence for sign arrays whose recurrent rows have trivial rational annihilator. B6 asserts the exponent formula for finite-valued integral coefficients of infinite support. We assume both hypotheses in the floor-series construction. We make no claim that the two constructions give the same set at six.
+**Stronger conditional results.** The library also records a sufficient pair of hypotheses for the full law at six. B2 asserts algebraic independence for certain signed arrays. B6 asserts equality in the exponent bound for all finite-valued integral coefficient sequences of infinite support. Neither hypothesis is proved. Neither enters `floor_cantor_lower` or the random construction.
 
 ## Reproduction
 
@@ -53,7 +58,7 @@ lake env lean checks/Cases.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 48 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 36,915 declarations including dependencies.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 54 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types as well. A local con-ron replay of the combined export accepted 36,986 declarations including dependencies.
 
 For the independent statement comparison on Linux with bubblewrap, run
 

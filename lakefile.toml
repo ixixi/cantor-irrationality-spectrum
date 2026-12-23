@@ -10,6 +10,11 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
+[[require]]
+name = "reciprocal-floor-series"
+git = "https://github.com/ixixi/reciprocal-floor-series"
+rev = "ac98bfb5903f04194b9f440af978ed00f8e5ad60"
+
 [[lean_lib]]
 name = "CantorSpectrum"
 
