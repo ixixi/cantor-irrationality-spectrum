@@ -39,7 +39,7 @@ obeys the law above with $\tau=6$. The proof works for any bijective listing. Le
 
 **Common binary expansion.** Each path changes the signs of whole blocks of one sequence of bits. The two unformalized inputs for the fair-bit measure are almost sure algebraic independence and the summability of the probabilities of `Random.badPrefix`. These tests quantify over all tuples at a finite digit cutoff. `Random.fairBits` is the product measure of independent fair coins. For this measure, `Random.badPrefix_probability` gives the exact probability of each test, including when the cutoff splits a block. `Random.ae_upper` intersects full-measure events only over countable test data.
 
-**Floor series.** The positive denominators are $\lfloor A^{3^j}\rfloor$. B2 asserts algebraic independence for sign arrays whose recurrent rows have trivial rational annihilator. B6 asserts the exponent formula for finite-valued integral coefficients of infinite support. Both are explicit hypotheses from unpublished notes. No theorem here proves either input or identifies the two constructions at six.
+**Floor series.** The positive denominators are $\lfloor A^{3^j}\rfloor$. B2 asserts algebraic independence for sign arrays whose recurrent rows have trivial rational annihilator. B6 asserts the exponent formula for finite-valued integral coefficients of infinite support. We assume both hypotheses in the floor-series construction. We make no claim that the two constructions give the same set at six.
 
 ## Reproduction
 
@@ -64,6 +64,6 @@ lake comparator
 
 The [standalone challenge](SpectrumReview/Challenge.lean) has one deliberate proof placeholder. Neither the main library nor the solution imports it. Comparator targets only the unconditional ratio theorem. Local checks included a sandboxed run from a fresh source archive and a separate replay of the solution export with con-ron.
 
-## Provenance
+## Use of AI
 
-OpenAI Codex developed the Lean proofs and drafted the English text from supplied research notes. No independent peer review or priority claim is implied.
+OpenAI Codex developed the Lean proofs, drafted the English manuscript and revised the upper bound in Section 5. No independent peer review or priority claim is implied.
