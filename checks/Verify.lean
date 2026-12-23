@@ -194,3 +194,8 @@ set_option pp.funBinderTypes true
 #print axioms B6_of_separation
 #print axioms B2_of_prefix_estimate
 #print axioms explicit_of_finite_estimates
+
+#check dimension_liouville
+#print axioms dimension_liouville
+#check dimension_zero_of_differences
+#print axioms dimension_zero_of_differences

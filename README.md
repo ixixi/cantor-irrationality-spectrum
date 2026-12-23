@@ -68,7 +68,15 @@ The elementary build uses [reciprocal-floor-series at 52fd647](https://github.co
 
 For any integer $A\ge2$ keep the signs above and take denominators $A^{d^j}$ with $d=2$ or $3$. [Theorem 7.1](CantorSpectrum/IntegerCase.lean) gives exponents $\infty,d^2,d$ in the three cases of the law. Thus at $d=2$ the whole image has the law for $\tau=4$. The proof of `DoublePower.spectrum_subset` selects an algebraically independent Cantor subset inside this image. The selection uses the Baire category theorem.
 
-For $d=2$ the upper bound uses Hankel matrices supported on powers of two. The proof for $d=3$ uses the exact integer-base formula from the companion library. Both proofs work for every listing. [The integer-base audit](checks/IntegerCase.lean) checks 18 declarations. Their only axioms are `propext`, `Classical.choice` and `Quot.sound`. A separate con-ron replay accepted 31,657 declarations including dependencies.
+[Lemma 7.2](CantorSpectrum/IntegerCase.lean) applies to any sequence $a(j)$ in a finite rational alphabet with infinite support. The exponent of $\sum_{j\ge1} a(j) A^{-2^j}$ is
+
+- $2$ when only finitely many coefficients vanish (`DoublePower.full`).
+- $4$ when infinitely many coefficients vanish and the zeros are eventually isolated (`DoublePower.isolated`).
+- $\infty$ when the gaps between consecutive nonzero coefficients tend to infinity (`DoublePower.sparse`).
+
+The two finite upper bounds use Hankel matrices supported on powers of two. The proof for $d=3$ uses the exact integer-base formula from the companion library. Both proofs work for every listing. [The integer-base audit](checks/IntegerCase.lean) checks 18 declarations. Their only axioms are `propext`, `Classical.choice` and `Quot.sound`. A separate con-ron replay accepted 31,657 declarations including dependencies.
+
+For any set of real numbers in which all differences of distinct points have infinite irrationality exponent, [Proposition 1.2](CantorSpectrum/DimensionZero.lean) proves Hausdorff dimension zero. In particular this holds for every set realizing the law.
 
 ## Scope of the verification
 
@@ -134,7 +142,7 @@ lake env lean -DwarningAsError=true checks/IntegerCase.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 83 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. An independent con-ron replay accepted 39,258 declarations including dependencies. The independent comparison below covers the ratio theorem.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. All 85 audited declarations use only `propext`, `Classical.choice` and `Quot.sound`. An independent con-ron replay accepted 39,739 declarations including dependencies. The independent comparison below covers the ratio theorem.
 
 For the independent statement comparison on Linux with bubblewrap, run
 

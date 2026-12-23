@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
 \usepackage[margin=27mm]{geometry}
-\usepackage{xcolor}
+\usepackage{array,xcolor}
 \definecolor{ink}{HTML}{164A69}
 \usepackage[colorlinks,allcolors=ink,pdfauthor={YURI ODAGIRI},pdfsubject={Preprint},pdftitle={Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -72,12 +72,21 @@ $x,y\in K_\tau$. Sums of three or more distinct points have exponent two.
 The coefficient vector $(2,1,1)$ gives exponent $\tau$. Individual zero
 coefficients cause no change. At $\tau=2$ the finite alternatives coincide.
 
-There is a necessary size restriction. Fix $x_0\in K_\tau$. Every element
-of $(K_\tau-x_0)\setminus\{0\}$ is Liouville, so $K_\tau$ has Hausdorff
-dimension zero. Indeed, on a bounded interval the approximation intervals
-of radius $q^{-M}$ number $O(q)$ at each denominator. For any $s>0$, taking
-$Ms>2$ makes the sum of the $s$th powers of their diameters converge, and
-the tails cover all Liouville numbers there.
+The difference law alone forces a restriction on the size of $K_\tau$.
+
+\begin{proposition}\label{zero}
+If $K\subseteq\R$ and $\mu(x-y)=+\infty$ for every two distinct points
+$x,y\in K$, then $\dim_H K=0$.
+\end{proposition}
+\begin{proof}
+For nonempty $K$ fix $x_0\in K$. Every element of
+$(K-x_0)\setminus\{0\}$ is Liouville. On a bounded interval the
+approximation intervals of radius $q^{-M}$ number $O(q)$ at each
+denominator. Given $s>0$, take $M>1$ with $Ms>2$. The sum of the
+$s$th powers of their diameters converges, and the tails cover all
+Liouville numbers there. Countable stability and translation invariance
+give the claim.
+\end{proof}
 
 \paragraph{Comparison with constant exponents.}
 Mycielski's results already give two simultaneous laws. One can make
@@ -102,9 +111,10 @@ for $\tau>2$, a third exponent of our choice. The coefficients alone
 decide which occurs, in every arity. Moreover, Proposition~\ref{ai}
 and Theorems~\ref{six} and~\ref{orbit} prove independence for the entire
 images of their respective constructions, almost surely in the first case.
-Section~\ref{integersec} gives a different example at $\tau=4$. There
-we obtain the exponent law on the full image and then select an
-algebraically independent Cantor subset.
+Section~\ref{integersec} gives a different example at $\tau=4$.
+A calculation for series with coefficients in any finite rational
+alphabet (Lemma~\ref{double}) gives the exponent law on the full image.
+We then select an algebraically independent Cantor subset.
 
 \paragraph{Points and sums.}
 Bugeaud \cite[Theorem~2]{B} constructs uncountably many points of each
@@ -647,9 +657,8 @@ values. These give the stated examples.
 \end{proof}
 
 \section{Integer bases and the exponent four}\label{integersec}
-For an integer base $A\ge2$ the last denominator clears all earlier
-terms. We keep the signs from Section~6 and change the growth of the
-denominators. For $d=2,3$ put
+Let $A\ge2$ be an integer. Each denominator now divides the next.
+Keep the signs $\epsilon_j$ from the first construction in Section~6. For $d=2,3$ put
 \[
  X_\omega^{(d)}=\sum_{j\ge1}\epsilon_j(\omega)A^{-d^j}.
 \]
@@ -669,22 +678,35 @@ For $d=2$ the image contains an algebraically independent Cantor
 subset satisfying \eqref{law} with $\tau=4$.
 \end{theorem}
 
-For the exponent formula one can apply Zhang \cite[Theorem~1, (1.2)]{Z}
-with $u_\ell=d^{j_\ell}$ and $\lambda_\ell=a(j_\ell)$. The ratios are
-at least two and the nonzero coefficients have bounded height. The
-resulting upper limit of $d^{j_{\ell+1}-j_\ell}$ gives the three cases
-by Proposition~\ref{growth}. We give a direct argument as well, since
-the upper bound for $d=2$ uses a different feature of the powers.
+Zhang's result \cite[Theorem~1, (1.2)]{Z} gives the exponent formula
+directly. On the retained indices $j_\ell$ take $u_\ell=d^{j_\ell}$
+and $\lambda_\ell=a(j_\ell)$. The ratios are at least two and the nonzero
+coefficients have bounded height. The upper limit of
+$d^{j_{\ell+1}-j_\ell}$ gives the three cases by the support analysis
+in Proposition~\ref{growth}. We give an elementary proof as well.
+For $d=2$ its upper bound uses a property of Hankel matrices that is
+independent of the choice of signs.
 
+\begin{lemma}\label{double}
+Let $a(j)$ take values in a finite subset of $\Q$, with infinite support
+$j_1<j_2<\cdots$. For an integer $A\ge2$ set
+$z=\sum_{j\ge1}a(j)A^{-2^j}$. In the following three cases we have
+\[
+ \mu(z)=\begin{cases}
+ 2 & \text{if only finitely many coefficients vanish},\\
+ 4 & \text{if infinitely many vanish but all late zeros are isolated},\\
+ +\infty & \text{if }j_{\ell+1}-j_\ell\to\infty.
+ \end{cases}
+\]
+\end{lemma}
 \begin{proof}
-For $d=3$ use the elementary integer-base calculation of \cite[\S1]{F}.
-For $d=2$ clear the finite coefficient alphabet and write
-$z=\sum_{j\ge1}a(j)A^{-2^j}$ with bounded integer coefficients.
-By the prefix rule the support is infinite. In the first case it has
-unbounded gaps, in the second the zeros are eventually isolated and
-occur infinitely often, and in the third every sufficiently late term
-is nonzero. Truncation gives the claimed lower bounds, since the next
-nonzero term dominates the rest of the tail. This also proves irrationality.
+Clearing the coefficient denominators by a fixed integer preserves
+$\mu(z)$, so assume the coefficients are integers. The partial sum
+through $j_\ell$ has denominator dividing $A^{2^{j_\ell}}$ and its error
+has absolute value $\asymp A^{-2^{j_{\ell+1}}}$, since the next nonzero
+term dominates the remaining tail. This gives the lower bound
+$\limsup_\ell 2^{j_{\ell+1}-j_\ell}$ and proves irrationality. It also
+settles the last case.
 
 Set $v=4$ for isolated zeros and $v=2$ for full support on a tail. Fix a large integer
 $M$. For every large $q$ choose $X=A^{2^n}$ and $M\le\ell<2M$ with
@@ -699,7 +721,7 @@ Put $m=\ell+3$. We seek a nonzero integer polynomial
 $P(X)=\sum_{i<D}p_iX^i$ such that the first nonzero row
 $h_t=\sum_{i<D}p_i f_{t+i}$ satisfies $t\ge m-1$ and $D+t\le vm$.
 
-If every power of two occurs, take $D=m$ and annihilate the first $m-1$
+If every late coefficient is nonzero, take $D=m$ and annihilate the first $m-1$
 rows. The leading $m$ by $m$ Hankel matrix is nonsingular. Indeed,
 let $L$ be the least power of two at least $m$. For $m>1$, each row
 $i\ge L/2$ has just one nonzero entry, in column $L-1-i$ (indices
@@ -721,7 +743,17 @@ As $XP(X)p/q$ lies in $q^{-1}\Z$, it follows that
 \[
  |z-p/q|\gg_M X^{-D-t}\ge q^{-v(1+3/M)}.
 \]
-Letting $M$ grow proves the upper bounds.
+Letting $M$ grow proves both upper bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{integer}]
+By Proposition~\ref{growth} and its proof, $a(j)=\sum_i c_i\epsilon_j(\omega_i)$
+has infinite support. Its consecutive gaps tend to infinity when $S=0$.
+For $S\ne0$ there are infinitely many zeros, eventually isolated, if
+some $2c_i=S$, and only finitely many zeros otherwise. Since $a(j)$
+takes only finitely many rational values, Lemma~\ref{double} gives
+the formula for $d=2$. For $d=3$ the elementary integer-base calculation
+of \cite[\S1]{F} gives $\limsup_\ell 3^{j_{\ell+1}-j_\ell}$, as required.
 
 Uniform convergence gives continuity, and irrationality of differences
 gives injectivity. For $d=2$, apply Mycielski's selection theorem
@@ -747,7 +779,9 @@ the law from the full image.
 
 
 \section{Scope of the formal verification}
-The formalization proves Proposition~\ref{growth} and
+For Proposition~\ref{zero}, the theorem
+\code{CantorSpectrum.dimension\_zero\_of\_differences} applies to arbitrary
+sets of real numbers. The formalization also proves Proposition~\ref{growth} and
 Theorems~\ref{explicit}--\ref{orbit} unconditionally. In particular,
 \code{CantorSpectrum.explicit\_six} takes only a nonintegral rational
 base $A>1$ and a listing. The corollary \code{spectrum\_six} asserts
@@ -773,7 +807,7 @@ mathlib's \code{LiouvilleWith}.
 
 \begin{center}
 \small
-\begin{tabular}{@{}p{.40\linewidth}p{.55\linewidth}@{}}
+\begin{tabular}{@{}p{.40\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
 \hline
 Mathematical step & Lean declarations\\ \hline
 Lemma~\ref{prefix} and zero blocks &
@@ -802,6 +836,8 @@ Theorem~\ref{differences} &
 Theorem~\ref{six} & \code{explicit\_six}, \code{spectrum\_six}\\
 Theorem~\ref{orbit} & \code{Orbit.explicit}, \code{Orbit.attainable},
 \code{Orbit.eight}, \code{Orbit.powers}\\
+Lemma~\ref{double} &
+\code{DoublePower.full}, \code{DoublePower.isolated}, \code{DoublePower.sparse}\\
 Theorem~\ref{integer} &
 \code{integer\_linear}, \code{DoublePower.linear},\\
 & \code{Selection.independent},\newline \code{DoublePower.spectrum\_subset}\\ \hline
@@ -842,9 +878,9 @@ construction beyond six. Codex developed the proofs of Theorems~\ref{orbit} and~
 \href{https://doi.org/10.4064/fm-61-2-165-169}{Algebraic independence and measure},
 \emph{Fund. Math.} \textbf{61} (1967), 165--169.
 \bibitem{F} Y. Odagiri,
-\href{https://github.com/ixixi/reciprocal-floor-series/tree/71da41568e2f069aac5fd32682b54e16888ed2c5/paper/preprint.pdf}
+\href{https://github.com/ixixi/reciprocal-floor-series/tree/e5e77ff9559da02bb8f557f92ad63b25a0129ec6/paper/preprint.pdf}
 {Irrationality exponents and algebraic independence of reciprocal floor series},
-preprint (2026), revision \code{71da415}.
+preprint (2026), revision \code{e5e77ff}.
 \bibitem{S} J. Schleischitz,
 Metric results on sumsets and Cartesian products of classes of Diophantine sets,
 \emph{Results Math.} \textbf{78} (2023), no.~6, Paper No.~215.

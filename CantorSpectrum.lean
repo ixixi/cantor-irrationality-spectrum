@@ -12,3 +12,4 @@ public import CantorSpectrum.Determinant
 public import CantorSpectrum.FloorLower
 public import CantorSpectrum.FloorFamily
 public import CantorSpectrum.IntegerCase
+public import CantorSpectrum.DimensionZero
