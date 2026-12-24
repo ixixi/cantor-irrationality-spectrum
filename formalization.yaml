@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations
+  description: A Cantor set of algebraically independent numbers realizes a prescribed three-case
+    law for the irrationality exponents of all rational linear combinations of distinct points. For
+    the explicit integer-base image and ratio d at least two the finite exponents are d and d squared.
+  authors:
+  - Yuri Odagiri
+  responsible_maintainers:
+  - Yuri Odagiri
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.MG
+  msc2020:
+  - 11J82
+  - 11J85
+  - 28A80
+sources:
+- title: Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584554
+  relationship: formalizes
+  location: Theorem 1.1, Prefix calculation for the exponent-six construction, Theorem 8.1, integer
+    bases
+  note: Preprint developed alongside the Lean proof. The paper describes the respective contributions
+    of the author and AI systems.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Lean 4.35.0 with mathlib and Lake.
+  notes: Yuri Odagiri directed the research. OpenAI Codex developed the Lean proofs and assisted with
+    the mathematics and the English manuscript. The author checked and understood part of the work.
+    See the paper for details of the research process and additional AI contributions.
+review:
+  status: agent-reviewed
+  notes: AI-assisted review of the manuscript and its correspondence with Lean. No independent human
+    review is asserted.
+alignment:
+  statements:
+  - source: Theorem 1.1
+    lean: CantorCertificate.spectrum_exists
+    module: SpectrumReview.Solution
+    status: proved
+  - source: Prefix calculation for the exponent-six construction
+    lean: CantorCertificate.prefix_spectrum
+    module: CantorSpectrum.Certificate
+    status: proved
+  - source: Theorem 8.1, integer bases
+    lean: CantorCertificate.integer_spectrum
+    module: SpectrumReview.Solution
+    status: proved
+status:
+  scope: The selected comparison covers the statements listed below. Deliberate placeholders are confined
+    to separate Challenge specifications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: CantorCertificate.spectrum_exists
+    file: SpectrumReview/Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: CantorCertificate.prefix_spectrum
+    file: CantorSpectrum/Certificate.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: CantorCertificate.integer_spectrum
+    file: SpectrumReview/Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms: *id001
+related_formalizations:
+- id: https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5
+  relationship: builds-on
+  note: Uses the pinned Lean library for reciprocal floor series.

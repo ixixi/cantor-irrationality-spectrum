@@ -179,3 +179,7 @@ The [second challenge](adelic/SixReview/Challenge.lean) gives the explicit image
 ## Use of AI
 
 OpenAI Codex developed the Lean proofs, drafted the English manuscript and developed the sparse correction and finite counting proofs in Sections 3–5. No independent peer review or priority claim is implied.
+
+## Publication and license
+
+The [paper](https://doi.org/10.5281/zenodo.25584554) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code in this repository is licensed under [Apache-2.0](LICENSE). Dependencies retain their own licenses.

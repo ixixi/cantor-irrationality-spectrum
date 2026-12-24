@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Explicit Cantor sets and the joint exponent spectrum on reciprocal floors
+  description: For every nonintegral rational base above one a prescribed sign sequence on reciprocal
+    floors gives an algebraically independent Cantor set. Each nonzero rational linear combination
+    of distinct points has exponent two, six or infinity, determined by its coefficient vector. A
+    second set realizes the joint spectrum for all reduced coefficient ratios in an integer alphabet,
+    with a Cantor fiber over each admissible vector.
+  authors:
+  - Yuri Odagiri
+  responsible_maintainers:
+  - Yuri Odagiri
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.MG
+  msc2020:
+  - 11J82
+  - 11J85
+  - 28A80
+sources:
+- title: Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584554
+  relationship: formalizes
+  location: Theorem 6.4, explicit construction at exponent six, Theorem 7.1, joint spectrum and the
+    linear combination law
+  note: Preprint developed alongside the Lean proof. The paper describes the respective contributions
+    of the author and AI systems.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Lean 4.35.0-rc3 with mathlib and Lake.
+  notes: Yuri Odagiri directed the research. OpenAI Codex developed the Lean proofs and assisted with
+    the mathematics and the English manuscript. The author checked and understood part of the work.
+    See the paper for details of the research process and additional AI contributions.
+review:
+  status: agent-reviewed
+  notes: AI-assisted review of the manuscript and its correspondence with Lean. No independent human
+    review is asserted.
+alignment:
+  statements:
+  - source: Theorem 6.4, explicit construction at exponent six
+    lean: CantorCertificate.explicit_six
+    module: SixReview.Solution
+    status: proved
+  - source: Theorem 7.1, joint spectrum and the linear combination law
+    lean: CantorCertificate.joint
+    module: SixReview.Solution
+    status: proved
+status:
+  scope: The selected comparison covers the statements listed below. Deliberate placeholders are confined
+    to separate Challenge specifications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: CantorCertificate.explicit_six
+    file: SixReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+  - declaration: CantorCertificate.joint
+    file: SixReview/Solution.lean
+    comparator_config: adelic/comparator.json
+    sorry_count: 0
+    axioms: *id001
+related_formalizations:
+- id: https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5
+  relationship: builds-on
+  note: Uses the pinned Lean library for reciprocal floor series.
+- id: https://github.com/ixixi/rational-power-floor-rigidity/tree/a147eebc0af28253edcc41e120dff2aa98cf0581
+  relationship: builds-on
+  note: Uses the pinned Lean library for rational power floor rigidity.
+- id: https://github.com/rwst/Subspace-Theorems/tree/e345643c2531c6902c38d316c3490f5b55b182cc
+  relationship: builds-on
+  note: Uses the formalized Subspace Theorem.
