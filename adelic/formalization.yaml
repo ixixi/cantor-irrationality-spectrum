@@ -75,7 +75,7 @@ status:
     sorry_count: 0
     axioms: *id001
 related_formalizations:
-- id: https://github.com/ixixi/reciprocal-floor-series/tree/d343f2dcde67bc1084c93f54c8e1b5e83f99f6e5
+- id: https://github.com/ixixi/reciprocal-floor-series/tree/a9c47889195c0dc8fb53e8ad68f77dc453ad23be
   relationship: builds-on
   note: Uses the pinned Lean library for reciprocal floor series.
 - id: https://github.com/ixixi/rational-power-floor-rigidity/tree/a147eebc0af28253edcc41e120dff2aa98cf0581

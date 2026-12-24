@@ -183,3 +183,7 @@ OpenAI Codex developed the Lean proofs, drafted the English manuscript and devel
 ## Publication and license
 
 The [paper](https://doi.org/10.5281/zenodo.25584554) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code in this repository is licensed under [Apache-2.0](LICENSE). Dependencies retain their own licenses.
+
+## Palomar build of the explicit constructions
+
+This tag selects the [same Lean dependency sources with a root-level adelic package](https://github.com/ixixi/reciprocal-floor-series/tree/a9c47889195c0dc8fb53e8ad68f77dc453ad23be). This keeps the generated files inside the sandbox’s writable Lake build directory. The elementary build and all proof sources are unchanged.
