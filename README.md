@@ -1,16 +1,31 @@
 # Irrationality exponents on a Cantor set
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
-Lean 4 proofs for *Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations* by Yuri Odagiri.
+Can two numbers of irrationality exponent two have a Liouville difference and a sum of any prescribed finite exponent $\tau\ge2$? One can arrange this for **every distinct pair in a single Cantor set**.
 
-For a fixed finite real $\tau\ge2$, the main theorem provides one Cantor set $K\subset\mathbb R$, algebraically independent over $\overline{\mathbb Q}$, with the following law. For every finite tuple of pairwise distinct points $x_i\in K$ and every nonzero rational vector $c$, put $S=\sum_i c_i$. The irrationality exponent of $\sum_i c_i x_i$ equals
+Write $\mu(z)$ for the supremum of the exponents $\gamma$ for which infinitely many reduced fractions $p/q$ satisfy $0<|z-p/q|<q^{-\gamma}$. For each real $2\le\tau<\infty$, Theorem 1.1 constructs a Cantor set $K_\tau\subset\mathbb R$ algebraically independent over $\overline{\mathbb Q}$. For any distinct $x,y,z\in K_\tau$,
 
-- $\infty$ if $S=0$,
-- $\tau$ if $S\ne0$ and $2c_i=S$ for some $i$,
-- $2$ otherwise.
+$$
+\mu(x)=2,\qquad \mu(x+y)=\tau,\qquad \mu(x-y)=+\infty,
+$$
 
-Thus every point has exponent two, sums of two distinct points have exponent $\tau$, and differences are Liouville. **Lean proves this law for every real $\tau\ge2$.** There are also deterministic constructions at every finite exponent $\tau\ge6$ attainable by a reciprocal floor series, including $6,8,18$.
+$$
+\mu(x+y+z)=2,\qquad \mu(2x+y+z)=\tau.
+$$
+
+Why does doubling one coefficient restore $\tau$? The signed binary series for the points share their digits outside sparse blocks. There the common digits cancel when $\sum_i c_i=0$. On each sufficiently late block at most one sign changes, so cancellation can also occur when $\sum_i c_i=2c_i$. These two mechanisms give a rule for **every** finite tuple of pairwise distinct $x_i\in K_\tau$ and nonzero rational vector $c$. With $S=\sum_i c_i$,
+
+$$
+\mu\left(\sum_i c_i x_i\right)=
+\begin{cases}
++\infty & S=0,\\
+\tau & S\ne0\text{ and }2c_i=S\text{ for some }i,\\
+2 & \text{otherwise}.
+\end{cases}
+$$
+
+Sections 2–5 construct a single binary sequence by finite rational comparisons. The same bits work for every $\tau$, although the set may depend on $\tau$. Section 7 asks how much the exponents can vary **within** one set.
 
 ## A single set realizing all admissible ratios
 
