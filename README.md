@@ -37,9 +37,9 @@ $$
 \big(\mu(2x-y),\mu(3x-y),\mu(3x-2y)\big)=F(y).
 $$
 
-The map $F$ is continuous on $K$ with range $E^3\setminus\{(2,2,2)\}$ and Cantor fibers. For every fixed $x$ and every prescribed pair of exponents in $E$, a Cantor set of $y\ne x$ realizes the first two coordinates.
+The map $F$ is continuous on $K$ with range $E^3\setminus\lbrace (2,2,2)\rbrace$ and Cantor fibers. For every fixed $x$ and every prescribed pair of exponents in $E$, a Cantor set of $y\ne x$ realizes the first two coordinates.
 
-[Joint.joint_spectrum](adelic/JointRatios.lean) gives the full law for all reduced pairs $1\le v<u\le m$, with coefficients in $\{1,\ldots,m\}$. The [product representation](adelic/JointSpectrum.lean) includes the formula for every nonzero rational linear combination. The [obstruction](adelic/JointObstruction.lean) proves that the all-two fiber can contain at most one point, even for integer bases.
+[Joint.joint_spectrum](adelic/JointRatios.lean) gives the full law for all reduced pairs $1\le v<u\le m$, with coefficients in $\lbrace 1,\ldots,m\rbrace$. The [product representation](adelic/JointSpectrum.lean) includes the formula for every nonzero rational linear combination. The [obstruction](adelic/JointObstruction.lean) proves that the all-two fiber can contain at most one point, even for integer bases.
 
 ## General real exponents
 
