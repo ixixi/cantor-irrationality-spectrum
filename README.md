@@ -14,6 +14,8 @@ $$
 \mu(x+y+z)=2,\qquad \mu(2x+y+z)=\tau.
 $$
 
+**Lean 4 formalization.** Every theorem, lemma and proposition in this paper has a Lean 4 proof. For the explicit construction at $\tau=6$, [`explicit_six`](adelic/ExplicitSix.lean) supplies both required estimates at the same nonintegral rational base. The proofs assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerCase.lean) and [combined](adelic/Verify.lean) checks show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+
 Why does doubling one coefficient restore $\tau$? The signed binary series for the points share their digits outside sparse blocks. There the common digits cancel when $\sum_i c_i=0$. On each sufficiently late block at most one sign changes, so cancellation can also occur when $\sum_i c_i=2c_i$. These two mechanisms give a rule for **every** finite tuple of pairwise distinct $x_i\in K_\tau$ and nonzero rational vector $c$. With $S=\sum_i c_i$,
 
 $$
@@ -26,8 +28,6 @@ $$
 $$
 
 Sections 2–5 construct a single binary sequence by finite rational comparisons. The same bits work for every $\tau$, although the set may depend on $\tau$. Section 7 asks how much the exponents can vary **within** one set.
-
-The Lean 4 proofs of the simultaneous law and the explicit constructions assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerCase.lean) and [combined](adelic/Verify.lean) checks report no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
 
 ## A single set realizing all admissible ratios
 
