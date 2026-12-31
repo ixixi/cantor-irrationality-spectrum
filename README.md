@@ -27,6 +27,8 @@ $$
 
 Sections 2–5 construct a single binary sequence by finite rational comparisons. The same bits work for every $\tau$, although the set may depend on $\tau$. Section 7 asks how much the exponents can vary **within** one set.
 
+The Lean 4 proofs of the simultaneous law and the explicit constructions assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerCase.lean) and [combined](adelic/Verify.lean) checks report no axioms beyond the standard three, `propext`, `Classical.choice` and `Quot.sound`.
+
 ## A single set realizing all admissible ratios
 
 Fix a nonintegral rational $A>1$. Let $E$ be the set of irrationality exponents, including infinity, of series with denominators $\lfloor A^{3^j}\rfloor$, a finite rational coefficient alphabet and infinite support.
@@ -150,7 +152,7 @@ lake build ExplicitSix JointObstruction SixReview.Challenge SixReview.Solution
 lake env lean Verify.lean
 ```
 
-This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of 17 declarations and tests the cases of six and eight at $A=3/2$. Each theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+This build uses Lean 4.35.0-rc3 for the Cantor sources, the floor-series library and the Subspace Theorem. The [manifest](adelic/lake-manifest.json) pins all dependencies. The [check](adelic/Verify.lean) prints the types and axiom lists of 17 declarations and tests the cases of six and eight at $A=3/2$.
 
 With `leanexport` and `con-ron` installed, replay the proofs from `adelic/` with
 
@@ -177,7 +179,7 @@ lake env lean -DwarningAsError=true checks/IntegerCase.lean
 lake env lean checks/Verify.lean
 ```
 
-[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists. The 89 declarations in this audit and 23 in [the integer-base checks](checks/IntegerCase.lean) use only the standard axioms.
+[The audit](checks/Verify.lean) prints the types, definitions of the hypotheses and axiom lists for 89 declarations. The [integer-base checks](checks/IntegerCase.lean) cover 23 declarations.
 
 For the independent statement comparison on Linux with bubblewrap, run
 
