@@ -2,6 +2,8 @@
 
 [Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · Yuri Odagiri
 
+**Lean 4 formalization.** Every theorem, lemma and proposition in this paper has a Lean 4 proof. For the explicit construction at $\tau=6$, [`explicit_six`](adelic/ExplicitSix.lean) supplies both required estimates at the same nonintegral rational base. The proofs assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerCase.lean) and [combined](adelic/Verify.lean) checks show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+
 Can two numbers of irrationality exponent two have a Liouville difference and a sum of any prescribed finite exponent $\tau\ge2$? One can arrange this for **every distinct pair in a single Cantor set**.
 
 Write $\mu(z)$ for the supremum of the exponents $\gamma$ for which infinitely many reduced fractions $p/q$ satisfy $0<|z-p/q|<q^{-\gamma}$. For each real $2\le\tau<\infty$, Theorem 1.1 constructs a Cantor set $K_\tau\subset\mathbb R$ algebraically independent over $\overline{\mathbb Q}$. For any distinct $x,y,z\in K_\tau$,
@@ -13,8 +15,6 @@ $$
 $$
 \mu(x+y+z)=2,\qquad \mu(2x+y+z)=\tau.
 $$
-
-**Lean 4 formalization.** Every theorem, lemma and proposition in this paper has a Lean 4 proof. For the explicit construction at $\tau=6$, [`explicit_six`](adelic/ExplicitSix.lean) supplies both required estimates at the same nonintegral rational base. The proofs assume no unproved external theorem. The [elementary](checks/Verify.lean), [integer-base](checks/IntegerCase.lean) and [combined](adelic/Verify.lean) checks show that the transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 Why does doubling one coefficient restore $\tau$? The signed binary series for the points share their digits outside sparse blocks. There the common digits cancel when $\sum_i c_i=0$. On each sufficiently late block at most one sign changes, so cancellation can also occur when $\sum_i c_i=2c_i$. These two mechanisms give a rule for **every** finite tuple of pairwise distinct $x_i\in K_\tau$ and nonzero rational vector $c$. With $S=\sum_i c_i$,
 
